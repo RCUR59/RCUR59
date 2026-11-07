@@ -103,7 +103,7 @@
         </div>
         <div class="task">
             <input type="checkbox" onchange="updateProgress()">
-            CANDIDO
+            AREA POR DONDE ESTA CORK
         </div>
         <div class="task">
             <input type="checkbox" onchange="updateProgress()">
@@ -117,44 +117,8 @@
             <input type="checkbox" onchange="updateProgress()">
             CUENTA DE BANCO 
         </div>
-        <div class="progress" id="progress">
-            Completed: 0 / 6
-        </div>
-
-        <button onclick="resetRoutine()">
-            RESET ROUTINE
-        </button>
 
     </div>
-
-    <script>
-        function updateProgress() {
-
-            const tasks = document.querySelectorAll('.task input');
-
-            let completed = 0;
-
-            tasks.forEach(task => {
-                if (task.checked) {
-                    completed++;
-                }
-            });
-
-            document.getElementById('progress').textContent =
-                `Completed: ${completed} / ${tasks.length}`;
-        }
-
-        function resetRoutine() {
-
-            const tasks = document.querySelectorAll('.task input');
-
-            tasks.forEach(task => {
-                task.checked = false;
-            });
-
-            updateProgress();
-        }
-    </script>
 
 </body>
 </html>

@@ -1,0 +1,15 @@
+html[data-theme="dark"] .summary article{background:#1a2230;border-color:#2c3648}
+html[data-theme="dark"] .summary article span{color:#a0abc0}
+html[data-theme="dark"] .summary article strong{color:#f0f3fa}
+html[data-theme="dark"] .empty{color:#e2e8f2}
+html[data-theme="dark"] .empty p{color:#9aa7bc}
+html[data-theme="dark"] .secondary,html[data-theme="dark"] .quiet{background:#242d3c;border-color:#3a4559;color:#d4dced}
+html[data-theme="dark"] .quiet{border-color:transparent}
+html[data-theme="dark"] .danger{background:#382629;border-color:#624044;color:#f0aaa9}
+html[data-theme="dark"] .progress-head{color:#e1e7f1}
+html[data-theme="dark"] .info-grid article strong,html[data-theme="dark"] .info-grid article a{color:#e1e7f1}
+html[data-theme="dark"] .info-grid article>span:first-child{color:#9ca9be}
+html[data-theme="dark"] .track{background:#303a4c}
+html[data-theme="dark"] .stats{color:#b1bdcf}
+html[data-theme="dark"] .stats b{color:#e1e7f1}
+html[data-theme="dark"] .task-check:checked{background:#788cf0;border-color:#788cf0}

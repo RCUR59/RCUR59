@@ -20,6 +20,11 @@
             min-height: 100vh;
             margin: 0;
             padding: 32px 18px;
+            display: grid;
+            grid-template-columns: minmax(220px, 280px) minmax(0, 760px);
+            justify-content: center;
+            align-items: start;
+            gap: 24px;
         }
 
         .container {
@@ -30,6 +35,19 @@
             border-radius: 18px;
             box-shadow: 0 8px 28px rgba(15, 23, 42, .08);
         }
+
+        aside.container {
+            width: 100%;
+            padding: 22px;
+        }
+
+        aside h1 { margin-bottom: 8px; font-size: 1.2rem; }
+        aside .subtitle { margin: 0 0 18px; overflow-wrap: anywhere; }
+        aside ul { padding-left: 20px; }
+        aside > ul { padding-left: 0; list-style: none; }
+        aside li { margin: 8px 0; overflow-wrap: anywhere; }
+        aside a { color: #2563eb; }
+        main.container { width: 100%; margin: 0; }
 
         h1 {
             margin: 0;
@@ -172,7 +190,7 @@
         button:focus-visible, input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 
         @media (max-width: 600px) {
-            body { padding: 18px 12px; }
+            body { grid-template-columns: 1fr; padding: 18px 12px; }
             .sections { grid-template-columns: 1fr; }
         }
 
@@ -180,8 +198,10 @@
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
+    <link rel="stylesheet" href="utest-proyectos.css">
 
 </head>
+
 <body>
     <aside class="container">
         <h1>TESTER ID</h1>
@@ -193,6 +213,43 @@
         <p class="subtitle">rcur59@gmail.com </p>
         <h1>TELEFONOS</h1>
         <p class="subtitle">809-982-3715</p>
+        <ul>
+            <li>PRINCIPLES
+                <ul>
+                    <li>JOY</li>
+                    <li>INPIRATION</li>
+                    <li>SMALL PIECE OF TIME</li>
+                    <li>FOCUS</li>
+                    <li>WHATSAPP CLOSE</li>
+                    <li>CHAT GPT</li>
+                </ul>
+            </li>
+            <li>TOOLS
+                <ul>
+                    <li>ICLOUD - PHOTOS</li>
+                    <li>Convert MOV to MP4
+                        <ul>
+                            <li><a href="https://handbrake.fr/">https://handbrake.fr/</a></li>
+                            <li><a href="https://clipchamp.com/en/">https://clipchamp.com/en/</a></li>
+                        </ul>
+                    </li>
+                    <li>Folder</li>
+                    <li><a href="https://www.icloud.com/photos/">https://www.icloud.com/photos/</a></li>
+                </ul>
+            </li>
+            <li>REFERRIDOS
+                <ul>
+                    <li>MARIA</li>
+                    <li>CARLOS</li>
+                    <li>ildanesa/evert/sandy/jose</li>
+                    <li>JOSE MARIÑEZ</li>
+                    <li>BRUNILDA</li>
+                    <li>RODOLFO</li>
+                    <li>amigo de el florencia adida</li>
+                    <li>sandy</li>
+                </ul>
+            </li>
+        </ul>
     </aside>
     
     <main class="container">
@@ -207,15 +264,17 @@
             <div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressTrack">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
+            <p id="utestSaveStatus" class="utest-save-status" role="status">Los checks se guardan en este navegador.</p>
         </section>
 
         <div class="sections">
             <section class="task-section" aria-labelledby="pendingHeading">
-                <h2 id="pendingHeading">Tareas pendientes <span class="count" id="pendingCount">5</span></h2>
+                <h2 id="pendingHeading">Tareas generales <span class="count" id="pendingCount">5</span></h2>
                 <div class="task-list" id="pendingTasks">
                     <label class="task"><input type="checkbox"><span>E-mails</span></label>
                     <label class="task"><input type="checkbox"><span>Dashboard</span></label>
-                    <label class="task"><input type="checkbox"><span>Slack</span></label>
+                    <label class="task"><input type="checkbox"><span>Slack - New Tasks</span></label>
+                    <label class="task"><input type="checkbox"><span>Revisar Result Data: número de TC (Tester Entry), confirmar si QH está vacía y verificar el estado de Triage en QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
                 </div>
             </section>
 
@@ -226,14 +285,142 @@
             </section>
         </div>
 
-        <button type="button" id="resetButton">REINICIAR TAREAS</button>
+        <div class="sections">
+            <section class="task-section" aria-labelledby="pendingHeading">
+                <h2 id="pendingHeading">Tareas proyecto Amazon <span class="count" id="pendingCount">5</span></h2>
+                <div class="task-list" id="pendingTasks">
+                    <label class="task"><input type="checkbox"><span>10/25/2025;Amazon Prime;477.05</span></label>
+                </div>
+            </section>
+
+            <section class="task-section completed" aria-labelledby="completedHeading">
+                <h2 id="completedHeading">Tareas realizadas <span class="count" id="completedCount">0</span></h2>
+                <div class="task-list" id="completedTasks"></div>
+                <p class="empty-message" id="emptyMessage">Todavía no has completado tareas.</p>
+            </section>
+        </div>
+
+            <section class="task-section" aria-labelledby="discoveryHeading">
+                <h2 id="discoveryHeading">Tareas proyecto Discovery <span class="count">8</span></h2>
+                <div class="task-list" id="discoveryTasks">
+                    <label class="task"><input type="checkbox"><span>Dar seguimiento con Deepika / Ganga (Applause TE) a los pagos con estado pendiente.</span></label>
+                    <label class="task"><input type="checkbox"><a href="file:///C:/Users/rcur/Desktop/Proyectos/FREELANCER/Utest/Discover%20Testing%20-%20Shipping%20Info/RUTAS.xlsx" target="_blank"><span>Organizar las últimas tareas de Santiago: QRC / HPRE / </span></a></label>
+                    <label class="task"><input type="checkbox"><span>Tareas de slack</span></label>
+                    <label class="task"><input type="checkbox"><span>Confirmar los detalles del pago de 200 por viajar a la capital.</span></label>
+                    <label class="task"><input type="checkbox"><span>Esperar Test Case to Claim antes de reclarma en UTest</span></label>
+                    <label class="task"><input type="checkbox"><span>Agregar Pueblos que estan en la autopista duarte-Solo Bonao preguntar por bona.</span></label>
+                    <label class="task"><input type="checkbox"><span>Revisar el status de pending de los de la capital</span></label>
+                    <label class="task"><input type="checkbox"><span>Verificar los slots disponibles y las recompensas por localidad, incluyendo Santiago, Jarabacoa, Puerto Plata, Sosúa, Monte Cristi, Mao, Santo Domingo, San Francisco, Las Terrenas y Las Galeras.</span></label>
+                    <label class="task"><input type="checkbox"><span>Errores →  bomba de combustible total / café santo  domingo agora mall santiago / jumbo agora mall santo domingo</span></label>
+                </div>
+            </section>
+            <section class="task-section" aria-labelledby="customerJourneyHeading">
+                <h2 id="customerJourneyHeading">Caribbean Customer Journey - Pretrip and Walkaround testing / Test Cycle <span class="count">7</span></h2>
+                <div class="task-list">
+                    <label class="task"><input type="checkbox"><span>RESULTDATA → Result Data TC number (Tester Entry) QH VACIA / → Triage Status QM → NOT CLAIMED / INFO REQUEST / NEEDS REDO</span></label>
+                    <label class="task"><input type="checkbox"><span>CUSTJOUR-DOMINICAN REPUBLIC-POS-322 - burger king plaza internacional</span></label>
+                    <label class="task"><input type="checkbox"><span>Tratar caso Jumbo agora mall</span></label>
+                    <label class="task"><input type="checkbox"><span></span></label>
+                    <label class="task"><input type="checkbox"><span>Verificar las tiendas en ciclo AA - filtrar por plaza en la capital / investigar Polígono Central.</span></label>
+
+                    <label class="task"><input type="checkbox"><span>Tomar slots / transport costs.</span></label>
+                    <label class="task"><input type="checkbox"><span>Reportar slots / Slots Request / Magic / uTest.</span></label>
+                    <label class="task"><input type="checkbox"><span>Tareas de slack</span></label>
+                </div>
+            </section>
+            <section class="task-section" aria-labelledby="ambassadorTrainingHeading">
+                <h2 id="ambassadorTrainingHeading">Academy - Ambassador Training Program - Batch 47th - October 22, 2026 / Test Cycle</h2>
+                <div class="task-list">
+                    <p><strong>Guía:</strong> <a href="https://support.utest.com/csp" target="_blank" rel="noopener noreferrer">uTest Support Portal</a></p>
+                    <p><strong>Referencia:</strong> Step 3 - Ambassador Training Guide - 45</p>
+                    <p><strong>Data Privacy Officer:</strong> <a href="mailto:PrivacyDPO@applause.com">PrivacyDPO@applause.com</a></p>
+                    <p><strong>Ambassador Team:</strong> Contact for questions at the start or end of each project, for program updates, or anything related to the Ambassador role.</p>
+                    <p><strong>Testing Services Team:</strong> Contact for questions about projects or test cycles, participant completion, processes for testers, or technical issues.</p>
+                    <p><strong>Support Team / Support Portal:</strong> Contact for payment inquiries for the participant and/or the Ambassador.</p>
+                </div>
+            </section>
+            <section class="task-section" aria-labelledby="generalHeading">
+                <h2 id="generalHeading">General</h2>
+                <div class="task-list">
+                    <label class="task"><input type="checkbox"><span>Cell Phone Clean</span></label>
+                    <label class="task"><input type="checkbox"><span>Ubuntu para utest</span></label>
+                </div>
+            </section>
+        </div>
+
+        <section class="utp-panel" id="misProyectosUtest" aria-labelledby="utpTitle">
+            <div class="utp-heading"><div><p class="utp-kicker">ESPACIO DE TRABAJO</p><h2 id="utpTitle">Mis proyectos de uTest</h2><p>Cada proyecto abre su propia página con sus tareas y detalles.</p></div><button class="utp-primary" id="utpNewProject" type="button">＋ Crear proyecto</button></div>
+            <div class="utp-summary"><span><strong id="utpCount">0</strong> proyectos</span><label><span class="utp-sr-only">Buscar proyecto de uTest</span><input id="utpSearch" type="search" placeholder="Buscar proyecto…"></label></div>
+            <div class="utp-project-grid" id="utpProjectList"></div>
+            <div class="utp-empty" id="utpEmpty" hidden><strong>No hay proyectos para mostrar</strong><p>Agrega una ficha para organizar otro proyecto de uTest.</p><button class="utp-secondary" type="button" data-utp-create>Crear mi primer proyecto</button></div>
+        </section>
+
+        <dialog class="utp-dialog" id="utpProjectDialog"><form id="utpProjectForm"><div class="utp-dialog-heading"><div><p class="utp-kicker">NUEVA FICHA</p><h2>Crear proyecto de uTest</h2></div><button class="utp-close" type="button" data-utp-close aria-label="Cerrar">×</button></div>
+            <div class="utp-form-grid"><label><span>Nombre del proyecto *</span><input id="utpName" required maxlength="120" placeholder="Nombre que lo identifique"></label><label><span>Ciclo / prueba</span><input id="utpCycle" maxlength="180"></label><label><span>URL del proyecto</span><input id="utpUrl" type="url" placeholder="https://"></label><label><span>Dispositivo</span><input id="utpDevice" maxlength="120"></label><label><span>Idioma / región</span><input id="utpLocale" maxlength="100"></label><label><span>Fecha límite</span><input id="utpDeadline" type="date"></label><label class="utp-wide"><span>Notas e instrucciones</span><textarea id="utpNotes" rows="3" maxlength="2500"></textarea></label></div>
+            <div class="utp-dialog-actions"><button class="utp-secondary" type="button" data-utp-close>Cancelar</button><button class="utp-primary" type="submit">Crear ficha</button></div>
+        </form></dialog>
+
+        <button id="resetButton">Reiniciar tareas</button>
+
+
+
+
+   
+   
     </main>
 
+
+
+    <script src="utest-proyectos.js" defer></script>
     <script>
         const pendingTasks = document.getElementById('pendingTasks');
         const completedTasks = document.getElementById('completedTasks');
         const emptyMessage = document.getElementById('emptyMessage');
         const totalTasks = document.querySelectorAll('.task').length;
+        const CHECKS_KEY = 'administrador.utest.legacyChecks.v1';
+        const checkboxes = [...document.querySelectorAll('.task input[type="checkbox"]')];
+        const savedStatus = document.getElementById('utestSaveStatus');
+        const keyCounts = new Map();
+
+        function taskKey(checkbox) {
+            const card = checkbox.closest('.task');
+            const section = checkbox.closest('.task-section');
+            const heading = section?.querySelector('h2')?.textContent.replace(/\s+/g, ' ').trim() || 'Tareas';
+            const content = card?.querySelector('span')?.textContent.replace(/\s+/g, ' ').trim() || card?.textContent.replace(/\s+/g, ' ').trim() || '';
+            const base = `${heading}::${content}`;
+            const occurrence = (keyCounts.get(base) || 0) + 1;
+            keyCounts.set(base, occurrence);
+            return `${base}::${occurrence}`;
+        }
+
+        checkboxes.forEach(checkbox => { checkbox.dataset.storageKey = taskKey(checkbox); });
+        function saveChecks() {
+            try {
+                const completed = checkboxes.filter(checkbox => checkbox.checked).map(checkbox => checkbox.dataset.storageKey);
+                localStorage.setItem(CHECKS_KEY, JSON.stringify(completed));
+                savedStatus.textContent = 'Checks guardados automáticamente en este navegador.';
+                savedStatus.classList.remove('save-error');
+            } catch (error) {
+                savedStatus.textContent = 'No se pudieron guardar los checks en este navegador.';
+                savedStatus.classList.add('save-error');
+                console.error('No se pudieron guardar las tareas de uTest.', error);
+            }
+        }
+
+        try {
+            const completedKeys = JSON.parse(localStorage.getItem(CHECKS_KEY) || '[]');
+            if (Array.isArray(completedKeys)) {
+                checkboxes.forEach(checkbox => {
+                    if (!completedKeys.includes(checkbox.dataset.storageKey)) return;
+                    checkbox.checked = true;
+                    completedTasks.appendChild(checkbox.closest('.task'));
+                });
+            }
+        } catch (error) {
+            savedStatus.textContent = 'No se pudieron leer los checks guardados.';
+            savedStatus.classList.add('save-error');
+            console.error('No se pudieron leer las tareas de uTest.', error);
+        }
 
         function updateProgress() {
             const completed = completedTasks.querySelectorAll('.task').length;
@@ -256,6 +443,7 @@
             const taskCard = event.target.closest('.task');
             const destination = event.target.checked ? completedTasks : pendingTasks;
             destination.appendChild(taskCard);
+            saveChecks();
             updateProgress();
         });
 
@@ -265,14 +453,13 @@
                 taskCard.querySelector('input').checked = false;
                 pendingTasks.appendChild(taskCard);
             });
+            saveChecks();
             updateProgress();
         });
 
         updateProgress();
     </script>
 
-
-
-
 </body>
+
 </html>

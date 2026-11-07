@@ -193,19 +193,23 @@
             <div class="progress-track" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressTrack">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
+            <p id="saveStatus" class="save-status" role="status">Los cambios se guardan en este navegador.</p>
         </section>
 
         <div class="sections">
             <section class="task-section" aria-labelledby="pendingHeading">
                 <h2 id="pendingHeading">Tareas ganadoras de tiempo <span class="count" id="pendingCount">5</span></h2>
                 <div class="task-list" id="pendingTasks">
-                    <label class="task"><input type="checkbox"><span>SOFTWARE ADMINISTRADOR → C:\Users\rcur\ADMINISTRADOR</span></label>
+                    <label class="task"><input type="checkbox"><span>SOFTWARE ADMINISTRADOR → C:\Users\rcur\ADMINISTRADOR / CRISTAL BACK GROUND </span></label>
                     <label class="task"><input type="checkbox"><span>SET UP OUT LET</span></label>
                     <label class="task"><input type="checkbox"><span>COMPUTER MONITOR FOR AIRTM/WHAT APPA</span></label>
                     <label class="task"><input type="checkbox"><span>CAMA</span></label>
                     <label class="task"><input type="checkbox"><span>LAVADORA</span></label>
                     <label class="task"><input type="checkbox"><span>ELECTRO HOGAR A/A 11,000 SANSUNG</span></label>
+                    <label class="task"><input type="checkbox"><span>ROUTER BARERY ALL DAY</span></label>                    
                     <label class="task"><input type="checkbox"><span>SET UP → SET UP / MONITOR / contacto sync con iphone / chrome://flags / traductor chrome</span></label>
+                    <label class="task"><input type="checkbox"><span>SET UP / GO PRO 9 BLACK</span></label>
+                    <label class="task"><input type="checkbox"><span>QIK / BLUE POINT / SPECIAL NET</span></label>
                     <label class="task"><input type="checkbox"><span>ASOCIACION CIBAO PAGO EXPRESS</span></label>
                     <label class="task"><input type="checkbox"><span>STUDY PAGE</span></label>
                     <label class="task"><input type="checkbox"><span>CONTROL LIST OF TASKS</span></label>
@@ -227,6 +231,42 @@
         const completedTasks = document.getElementById('completedTasks');
         const emptyMessage = document.getElementById('emptyMessage');
         const totalTasks = document.querySelectorAll('.task').length;
+        const STORAGE_KEY = 'administrador.tareas.ganadoras.v1';
+        const checkboxes = [...document.querySelectorAll('.task input[type="checkbox"]')];
+        const saveStatus = document.getElementById('saveStatus');
+        const occurrences = new Map();
+        checkboxes.forEach((checkbox) => {
+            const text = checkbox.closest('.task').querySelector('span')?.textContent.replace(/\s+/g, ' ').trim() || '';
+            const occurrence = (occurrences.get(text) || 0) + 1;
+            occurrences.set(text, occurrence);
+            checkbox.dataset.storageKey = `${text}::${occurrence}`;
+        });
+
+        function saveTasks() {
+            try {
+                const completed = checkboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.dataset.storageKey);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+                saveStatus.textContent = 'Guardado automáticamente en este navegador.';
+                saveStatus.classList.remove('save-error');
+            } catch (error) {
+                saveStatus.textContent = 'No se pudieron guardar las tareas.';
+                saveStatus.classList.add('save-error');
+                console.error('No se pudieron guardar las tareas.', error);
+            }
+        }
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (Array.isArray(saved)) checkboxes.forEach((checkbox) => {
+                if (!saved.includes(checkbox.dataset.storageKey)) return;
+                checkbox.checked = true;
+                completedTasks.appendChild(checkbox.closest('.task'));
+            });
+        } catch (error) {
+            saveStatus.textContent = 'No se pudieron leer las tareas guardadas.';
+            saveStatus.classList.add('save-error');
+            console.error('No se pudieron leer las tareas guardadas.', error);
+        }
 
         function updateProgress() {
             const completed = completedTasks.querySelectorAll('.task').length;
@@ -249,6 +289,7 @@
             const taskCard = event.target.closest('.task');
             const destination = event.target.checked ? completedTasks : pendingTasks;
             destination.appendChild(taskCard);
+            saveTasks();
             updateProgress();
         });
 
@@ -258,10 +299,15 @@
                 taskCard.querySelector('input').checked = false;
                 pendingTasks.appendChild(taskCard);
             });
+            saveTasks();
             updateProgress();
         });
 
         updateProgress();
     </script>
+    <style>
+        .save-status { margin: 10px 0 0; color: #64748b; text-align: center; font-size: .8rem; }
+        .save-status.save-error { color: #b44e4a; }
+    </style>
 </body>
 </html>

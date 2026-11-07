@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Proyectos | Administración</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/tema-oscuro.css">
+  <script src="js/proyectos.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-start"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><span class="theme-icon theme-sun" aria-hidden="true">☀</span><span class="theme-icon theme-moon" aria-hidden="true">☾</span></button><a class="brand" href="../../html/index.html">Administración <span>· Proyectos</span></a></div><div class="top-actions"><span id="saveState" role="status">Guardado en este navegador</span><button class="button quiet" id="resetAll">Restablecer datos</button></div></header>
+  <main class="page">
+    <section class="intro"><div><p class="eyebrow">ORGANIZACIÓN DE PRUEBAS</p><h1>Mis proyectos</h1><p class="muted">Una ficha independiente para cada proyecto, sus tareas y su progreso.</p></div><button class="button primary" id="newProject">＋ Nuevo proyecto</button></section>
+    <section class="summary"><article><span>Proyectos</span><strong id="projectCount">0</strong></article><article><span>Tareas pendientes</span><strong id="pendingCount">0</strong></article><article><span>Tareas completadas</span><strong id="doneCount">0</strong></article></section>
+    <section class="workspace"><aside class="project-panel"><div class="panel-heading"><div><h2>Lista de proyectos</h2><p class="muted small">Selecciona una ficha para ver sus detalles.</p></div><span id="listCount" class="pill">0</span></div><input id="searchProjects" type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto"><div id="projectList" class="project-list"></div><div id="emptyList" class="empty"><strong>Aún no hay proyectos</strong><p>Crea una ficha para comenzar. No hay información de ejemplo.</p><button class="button secondary" id="emptyNew">Crear proyecto</button></div></aside>
+      <section class="detail-panel"><div id="welcome" class="welcome"><span class="welcome-icon">◈</span><h2>Tu espacio de proyectos</h2><p class="muted">Crea o selecciona un proyecto para editar sus datos y organizar sus tareas.</p><button class="button primary" id="welcomeNew">＋ Nuevo proyecto</button></div><div id="projectDetail" hidden></div></section>
+    </section><p class="storage-note">Los datos se guardan en el almacenamiento local de este navegador y en este mismo origen.</p>
+  </main>
+  <dialog id="projectDialog" class="modal"><form id="projectForm"><div class="modal-title"><div><p class="eyebrow">FICHA DEL PROYECTO</p><h2 id="dialogTitle">Nuevo proyecto</h2></div><button type="button" class="close" data-close aria-label="Cerrar">×</button></div><input type="hidden" id="projectId"><div class="form-grid">
+    <label class="field wide"><span>Nombre del proyecto <b>*</b></span><input id="projectName" required maxlength="120" placeholder="Nombre que identifique el proyecto"></label>
+    <label class="field"><span>Plataforma</span><input id="platform" maxlength="100" placeholder="Ej.: uTest, Test IO"></label><label class="field"><span>URL del proyecto</span><input id="projectUrl" type="url" placeholder="https://"></label>
+    <label class="field"><span>Ciclo / prueba</span><input id="cycle" maxlength="160"></label><label class="field"><span>Dispositivo</span><input id="device" maxlength="120" placeholder="Modelo y sistema operativo"></label>
+    <label class="field"><span>Idioma / región</span><input id="locale" maxlength="100" placeholder="Ej.: Español (República Dominicana)"></label><label class="field"><span>Fecha límite</span><input id="deadline" type="date"></label>
+    <label class="field wide"><span>Notas e instrucciones</span><textarea id="notes" rows="4" maxlength="3000"></textarea></label>
+  </div><div class="modal-actions"><button class="button quiet" type="button" data-close>Cancelar</button><button class="button primary" type="submit">Guardar proyecto</button></div></form></dialog>
+  <dialog id="taskDialog" class="modal modal-small"><form id="taskForm"><div class="modal-title"><div><p id="taskKind" class="eyebrow">TAREA</p><h2 id="taskTitle">Añadir tarea</h2></div><button type="button" class="close" data-close aria-label="Cerrar">×</button></div><input type="hidden" id="taskId"><input type="hidden" id="taskType"><label class="field"><span>Descripción <b>*</b></span><textarea id="taskText" required maxlength="300" rows="3"></textarea></label><div class="modal-actions"><button class="button quiet" type="button" data-close>Cancelar</button><button class="button primary" type="submit">Guardar tarea</button></div></form></dialog>
+  <template id="detailTemplate"><div class="detail-header"><div><p class="eyebrow" data-ref></p><h2 data-name></h2><div class="tags"><span class="tag" data-platform></span><span class="tag deadline" data-deadline></span></div></div><div class="detail-actions"><button class="button secondary" data-edit>Editar</button><button class="button danger" data-delete>Eliminar</button></div></div>
+    <div class="progress-card"><div class="progress-head"><div><b>Progreso general</b><span class="muted small" data-progress-copy></span></div><strong data-percent>0%</strong></div><div class="track" role="progressbar" aria-label="Progreso del proyecto"><span data-bar></span></div><div class="stats"><span>● Pendientes <b data-pending></b></span><span>● Completadas <b data-done></b></span><span>Total <b data-total></b></span></div></div>
+    <div class="info-grid"><article><span>Ciclo / prueba</span><strong data-cycle></strong></article><article><span>Dispositivo</span><strong data-device></strong></article><article><span>Idioma / región</span><strong data-locale></strong></article><article><span>Enlace</span><a data-link target="_blank" rel="noopener noreferrer" hidden>Abrir proyecto ↗</a><span data-no-link class="muted small">Sin enlace añadido</span></article></div>
+    <div class="notes" data-notes-box><h3>Notas e instrucciones</h3><p data-notes></p></div><div class="task-columns">
+      <section class="task-section"><div class="task-heading"><div><span class="eyebrow">LISTA BASE</span><h3>Tareas fijas</h3><p class="muted small">Lista inicial editable para preparar la prueba.</p></div><button class="button secondary compact" data-add-fixed>＋ Añadir</button></div><div class="task-list" data-fixed></div><div class="completed"><h4>Completadas <span class="pill" data-fixed-count>0</span></h4><div class="task-list" data-fixed-done></div></div></section>
+      <section class="task-section"><div class="task-heading"><div><span class="eyebrow">NUEVAS SOLICITUDES</span><h3>Tareas entrantes</h3><p class="muted small">Registra las tareas que van llegando, por separado.</p></div><button class="button secondary compact" data-add-incoming>＋ Añadir</button></div><div class="task-list" data-incoming></div><div class="completed"><h4>Completadas <span class="pill" data-incoming-count>0</span></h4><div class="task-list" data-incoming-done></div></div></section>
+    </div></template>
+</body></html>

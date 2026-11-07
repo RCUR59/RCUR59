@@ -93,16 +93,14 @@
 
         <h2>Morning Routine</h2>
 
-        <div class="task">
-                <input type="checkbox" onchange="updateProgress()">
-                PRUEBA TARJETA VIRTUAL
-            </div>
-
             <div class="task">
                 <input type="checkbox" onchange="updateProgress()">
                 <a href="https://www.amazon.com/gp/css/gc/balance?ref_=ya_d_c_gc" target="_blank" rel="noopener noreferrer">ESTUDIAR TARJETAS DE AMAZON</a>
             </div>
-
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                <h3>https://gameflip.com/ - https://www.youtube.com/watch?v=8Xljp0y4XfU</h3>
+            </div>
             <div class="task">
                 <input type="checkbox" onchange="updateProgress()">
                 VERIFICAR NUEVOS METODOS DE PAGO
@@ -117,45 +115,6 @@
                 <input type="checkbox" onchange="updateProgress()">
                 ESTUDIAR ESTRATEJJIAS DE USAR TARJETA DE CREDITO 
             </div>
-
-        <div class="progress" id="progress">
-            Completed: 0 / 6
-        </div>
-
-        <button onclick="resetRoutine()">
-            RESET ROUTINE
-        </button>
-
-    </div>
-
-    <script>
-        function updateProgress() {
-
-            const tasks = document.querySelectorAll('.task input');
-
-            let completed = 0;
-
-            tasks.forEach(task => {
-                if (task.checked) {
-                    completed++;
-                }
-            });
-
-            document.getElementById('progress').textContent =
-                `Completed: ${completed} / ${tasks.length}`;
-        }
-
-        function resetRoutine() {
-
-            const tasks = document.querySelectorAll('.task input');
-
-            tasks.forEach(task => {
-                task.checked = false;
-            });
-
-            updateProgress();
-        }
-    </script>
 
 </body>
 </html>
