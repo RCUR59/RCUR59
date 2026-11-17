@@ -83,6 +83,8 @@
     $('[data-pending]', root).textContent = c.pending; $('[data-done]', root).textContent = c.done; $('[data-total]', root).textContent = c.total;
     renderTasks(p, 'fixedTasks', $('[data-fixed]', root), $('[data-fixed-done]', root), $('[data-fixed-count]', root));
     renderTasks(p, 'incomingTasks', $('[data-incoming]', root), $('[data-incoming-done]', root), $('[data-incoming-count]', root));
+    AdminActionIcons.apply($('[data-edit]', root), 'edit', 'Editar proyecto'); AdminActionIcons.apply($('[data-delete]', root), 'trash', 'Eliminar proyecto');
+    AdminActionIcons.apply($('[data-add-fixed]', root), 'plus', 'Añadir tarea fija'); AdminActionIcons.apply($('[data-add-incoming]', root), 'plus', 'Añadir tarea entrante');
     $('[data-edit]', root).addEventListener('click', () => openProject(p)); $('[data-delete]', root).addEventListener('click', deleteProject);
     $('[data-add-fixed]', root).addEventListener('click', () => openTask('fixedTasks')); $('[data-add-incoming]', root).addEventListener('click', () => openTask('incomingTasks'));
     ui.detail.replaceChildren(fragment);
@@ -100,8 +102,8 @@
       check.addEventListener('change', () => { task.done = check.checked; p.updatedAt = new Date().toISOString(); saveSoon(); render(); });
       const label = document.createElement('span'); label.className = 'task-text'; label.textContent = task.text;
       const actions = document.createElement('div'); actions.className = 'task-actions';
-      const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Editar'; edit.setAttribute('aria-label', `Editar tarea: ${task.text}`); edit.addEventListener('click', () => openTask(key, task));
-      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Quitar'; remove.setAttribute('aria-label', `Eliminar tarea: ${task.text}`); remove.addEventListener('click', () => { if (!confirm(`¿Eliminar la tarea «${task.text}»?`)) return; p[key] = p[key].filter(t => t.id !== task.id); p.updatedAt = new Date().toISOString(); saveSoon(); render(); });
+      const edit = document.createElement('button'); edit.type = 'button'; AdminActionIcons.apply(edit, 'edit', `Editar tarea: ${task.text}`); edit.addEventListener('click', () => openTask(key, task));
+      const remove = document.createElement('button'); remove.type = 'button'; AdminActionIcons.apply(remove, 'trash', `Eliminar tarea: ${task.text}`); remove.addEventListener('click', () => { if (!confirm(`¿Eliminar la tarea «${task.text}»?`)) return; p[key] = p[key].filter(t => t.id !== task.id); p.updatedAt = new Date().toISOString(); saveSoon(); render(); });
       actions.append(edit, remove); row.append(check, label, actions); box.append(row);
     }
   }

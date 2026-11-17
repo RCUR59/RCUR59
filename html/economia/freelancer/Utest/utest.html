@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f1f5f9">
     <title>U TEST</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
     
     <style>
         :root {
@@ -198,12 +199,17 @@
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
-    <link rel="stylesheet" href="utest-proyectos.css">
+    <link rel="stylesheet" href="css/utest-proyectos.css">
+    <link rel="stylesheet" href="css/tema-utest.css?v=theme-2">
+    <link rel="stylesheet" href="../../../../css/action-icons.css?v=icons-2">
+    <script src="../../../../js/action-icons.js?v=icons-1" defer></script>
+    <script src="js/tema-utest.js?v=theme-1" defer></script>
 
 </head>
 
 <body>
     <aside class="container">
+        <div class="utest-theme-row"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><span class="theme-icon theme-sun" aria-hidden="true">☀</span><span class="theme-icon theme-moon" aria-hidden="true">☾</span></button></div>
         <h1>TESTER ID</h1>
         <p class="subtitle">1707646</p>
         <h1>SISTEMAS OPERATIVOS</h1>
@@ -274,85 +280,29 @@
                     <label class="task"><input type="checkbox"><span>E-mails</span></label>
                     <label class="task"><input type="checkbox"><span>Dashboard</span></label>
                     <label class="task"><input type="checkbox"><span>Slack - New Tasks</span></label>
-                    <label class="task"><input type="checkbox"><span>Revisar Result Data: número de TC (Tester Entry), confirmar si QH está vacía y verificar el estado de Triage en QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
+                    <label class="task"><input type="checkbox"><span>AA Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
+                    <label class="task"><input type="checkbox"><span>CJ Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
+                </div>
                 </div>
             </section>
 
-            <section class="task-section completed" aria-labelledby="completedHeading">
-                <h2 id="completedHeading">Tareas realizadas <span class="count" id="completedCount">0</span></h2>
-                <div class="task-list" id="completedTasks"></div>
-                <p class="empty-message" id="emptyMessage">Todavía no has completado tareas.</p>
-            </section>
         </div>
 
-        <div class="sections">
-            <section class="task-section" aria-labelledby="pendingHeading">
-                <h2 id="pendingHeading">Tareas proyecto Amazon <span class="count" id="pendingCount">5</span></h2>
-                <div class="task-list" id="pendingTasks">
-                    <label class="task"><input type="checkbox"><span>10/25/2025;Amazon Prime;477.05</span></label>
-                </div>
-            </section>
-
-            <section class="task-section completed" aria-labelledby="completedHeading">
-                <h2 id="completedHeading">Tareas realizadas <span class="count" id="completedCount">0</span></h2>
-                <div class="task-list" id="completedTasks"></div>
-                <p class="empty-message" id="emptyMessage">Todavía no has completado tareas.</p>
-            </section>
-        </div>
-
-            <section class="task-section" aria-labelledby="discoveryHeading">
-                <h2 id="discoveryHeading">Tareas proyecto Discovery <span class="count">8</span></h2>
-                <div class="task-list" id="discoveryTasks">
-                    <label class="task"><input type="checkbox"><span>Dar seguimiento con Deepika / Ganga (Applause TE) a los pagos con estado pendiente.</span></label>
-                    <label class="task"><input type="checkbox"><a href="file:///C:/Users/rcur/Desktop/Proyectos/FREELANCER/Utest/Discover%20Testing%20-%20Shipping%20Info/RUTAS.xlsx" target="_blank"><span>Organizar las últimas tareas de Santiago: QRC / HPRE / </span></a></label>
-                    <label class="task"><input type="checkbox"><span>Tareas de slack</span></label>
-                    <label class="task"><input type="checkbox"><span>Confirmar los detalles del pago de 200 por viajar a la capital.</span></label>
-                    <label class="task"><input type="checkbox"><span>Esperar Test Case to Claim antes de reclarma en UTest</span></label>
-                    <label class="task"><input type="checkbox"><span>Agregar Pueblos que estan en la autopista duarte-Solo Bonao preguntar por bona.</span></label>
-                    <label class="task"><input type="checkbox"><span>Revisar el status de pending de los de la capital</span></label>
-                    <label class="task"><input type="checkbox"><span>Verificar los slots disponibles y las recompensas por localidad, incluyendo Santiago, Jarabacoa, Puerto Plata, Sosúa, Monte Cristi, Mao, Santo Domingo, San Francisco, Las Terrenas y Las Galeras.</span></label>
-                    <label class="task"><input type="checkbox"><span>Errores →  bomba de combustible total / café santo  domingo agora mall santiago / jumbo agora mall santo domingo</span></label>
-                </div>
-            </section>
-            <section class="task-section" aria-labelledby="customerJourneyHeading">
-                <h2 id="customerJourneyHeading">Caribbean Customer Journey - Pretrip and Walkaround testing / Test Cycle <span class="count">7</span></h2>
-                <div class="task-list">
-                    <label class="task"><input type="checkbox"><span>RESULTDATA → Result Data TC number (Tester Entry) QH VACIA / → Triage Status QM → NOT CLAIMED / INFO REQUEST / NEEDS REDO</span></label>
-                    <label class="task"><input type="checkbox"><span>CUSTJOUR-DOMINICAN REPUBLIC-POS-322 - burger king plaza internacional</span></label>
-                    <label class="task"><input type="checkbox"><span>Tratar caso Jumbo agora mall</span></label>
-                    <label class="task"><input type="checkbox"><span></span></label>
-                    <label class="task"><input type="checkbox"><span>Verificar las tiendas en ciclo AA - filtrar por plaza en la capital / investigar Polígono Central.</span></label>
-
-                    <label class="task"><input type="checkbox"><span>Tomar slots / transport costs.</span></label>
-                    <label class="task"><input type="checkbox"><span>Reportar slots / Slots Request / Magic / uTest.</span></label>
-                    <label class="task"><input type="checkbox"><span>Tareas de slack</span></label>
-                </div>
-            </section>
-            <section class="task-section" aria-labelledby="ambassadorTrainingHeading">
-                <h2 id="ambassadorTrainingHeading">Academy - Ambassador Training Program - Batch 47th - October 22, 2026 / Test Cycle</h2>
-                <div class="task-list">
-                    <p><strong>Guía:</strong> <a href="https://support.utest.com/csp" target="_blank" rel="noopener noreferrer">uTest Support Portal</a></p>
-                    <p><strong>Referencia:</strong> Step 3 - Ambassador Training Guide - 45</p>
-                    <p><strong>Data Privacy Officer:</strong> <a href="mailto:PrivacyDPO@applause.com">PrivacyDPO@applause.com</a></p>
-                    <p><strong>Ambassador Team:</strong> Contact for questions at the start or end of each project, for program updates, or anything related to the Ambassador role.</p>
-                    <p><strong>Testing Services Team:</strong> Contact for questions about projects or test cycles, participant completion, processes for testers, or technical issues.</p>
-                    <p><strong>Support Team / Support Portal:</strong> Contact for payment inquiries for the participant and/or the Ambassador.</p>
-                </div>
-            </section>
             <section class="task-section" aria-labelledby="generalHeading">
                 <h2 id="generalHeading">General</h2>
                 <div class="task-list">
                     <label class="task"><input type="checkbox"><span>Cell Phone Clean</span></label>
                     <label class="task"><input type="checkbox"><span>Ubuntu para utest</span></label>
+                    <label class="task"><input type="checkbox"><span>MSI</span></label>
                 </div>
             </section>
         </div>
 
         <section class="utp-panel" id="misProyectosUtest" aria-labelledby="utpTitle">
-            <div class="utp-heading"><div><p class="utp-kicker">ESPACIO DE TRABAJO</p><h2 id="utpTitle">Mis proyectos de uTest</h2><p>Cada proyecto abre su propia página con sus tareas y detalles.</p></div><button class="utp-primary" id="utpNewProject" type="button">＋ Crear proyecto</button></div>
+            <div class="utp-heading"><div><p class="utp-kicker">ESPACIO DE TRABAJO</p><h2 id="utpTitle">Mis proyectos de uTest</h2><p>Cada proyecto abre su propia página con sus tareas y detalles.</p></div><button class="utp-primary" id="utpNewProject" data-icon-action="plus" aria-label="Crear proyecto" title="Crear proyecto" type="button">Crear proyecto</button></div>
             <div class="utp-summary"><span><strong id="utpCount">0</strong> proyectos</span><label><span class="utp-sr-only">Buscar proyecto de uTest</span><input id="utpSearch" type="search" placeholder="Buscar proyecto…"></label></div>
             <div class="utp-project-grid" id="utpProjectList"></div>
-            <div class="utp-empty" id="utpEmpty" hidden><strong>No hay proyectos para mostrar</strong><p>Agrega una ficha para organizar otro proyecto de uTest.</p><button class="utp-secondary" type="button" data-utp-create>Crear mi primer proyecto</button></div>
+            <div class="utp-empty" id="utpEmpty" hidden><strong>No hay proyectos para mostrar</strong><p>Agrega una ficha para organizar otro proyecto de uTest.</p><button class="utp-secondary" type="button" data-utp-create data-icon-action="plus" aria-label="Crear mi primer proyecto" title="Crear mi primer proyecto">Crear mi primer proyecto</button></div>
         </section>
 
         <dialog class="utp-dialog" id="utpProjectDialog"><form id="utpProjectForm"><div class="utp-dialog-heading"><div><p class="utp-kicker">NUEVA FICHA</p><h2>Crear proyecto de uTest</h2></div><button class="utp-close" type="button" data-utp-close aria-label="Cerrar">×</button></div>
@@ -360,18 +310,11 @@
             <div class="utp-dialog-actions"><button class="utp-secondary" type="button" data-utp-close>Cancelar</button><button class="utp-primary" type="submit">Crear ficha</button></div>
         </form></dialog>
 
-        <button id="resetButton">Reiniciar tareas</button>
-
-
-
-
-   
-   
     </main>
 
 
 
-    <script src="utest-proyectos.js" defer></script>
+    <script src="js/utest-proyectos.js?v=project-card-link-1" defer></script>
     <script>
         const pendingTasks = document.getElementById('pendingTasks');
         const completedTasks = document.getElementById('completedTasks');

@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caribe Disc Golf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #475569;
+            font-size: 18px;
+            margin-top: 30px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .task input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .task:has(input:checked) {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .progress {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Daily Routine</h1>
+
+        <h2>Morning Routine</h2>
+
+        <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            FABRICAR LA PRIMERA CANASTA 
+        </div>
+                <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            EVERT SEGUIMIENTO
+        </div>
+        <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            AREA POR DONDE ESTA CORK
+        </div>
+        <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            SUPLIDOR SERIO → Alrededor del parque central / Herreria Reinoso / Talleres de herreria santos ( TAHESA)
+        </div>
+        <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            RNC 
+        </div>
+        <div class="task">
+            <input type="checkbox" onchange="updateProgress()">
+            CUENTA DE BANCO 
+        </div>
+
+    </div>
+
+
+    <div class="container">
+        <h1>CARIBE DISC GOLF</h1>
+
+        <h2>Tareas</h2>
+
+        <div class="task"><input type="checkbox"> archivo</div>
+        <div class="task"><input type="checkbox"> fabrica de canastas — PDGa Live - Dannyrodriguez004@gmail.com - Burlgoat2792$</div>
+        <div class="task"><input type="checkbox"> 5-6-7 PCMM — Burlgoat2792$</div>
+        <div class="task"><input type="checkbox"> caribe disc golf — cotizar los tres tipo de canastas</div>
+        <div class="task"><input type="checkbox"> cosntruirle al gobierno</div>
+        <div class="task"><input type="checkbox"> traer influencers</div>
+        <div class="task"><input type="checkbox"> tirar un disco el el pico duarte</div>
+        <div class="task"><input type="checkbox"> ecuelas</div>
+        <div class="task"><input type="checkbox"> torneo</div>
+        <div class="task"><input type="checkbox"> diseño -</div>
+        <div class="task"><input type="checkbox"> cotizar canasta</div>
+        <div class="task"><input type="checkbox"> CASA DISC DE 5 A 10 PRODUCTOS</div>
+        <div class="task"><input type="checkbox"> ultimate fribie</div>
+    </div>
+
+    <div class="container">
+        <h1>Plan de negocio</h1>
+
+        <h2>Carpeta y puntos clave</h2>
+
+        <div class="task"><input type="checkbox"> CARPETA EN WINDOWS</div>
+        <div class="task"><input type="checkbox"> DISC GOLF DOMINICANA</div>
+        <div class="task"><input type="checkbox"> PUNTO DE VENTA DISCOS</div>
+        <div class="task"><input type="checkbox"> MSI Cyborg Laptop para Juegos</div>
+        <div class="task"><input type="checkbox"> https://www.dynamicdiscs.com/products/veteran-disc-golf-basket</div>
+        <div class="task"><input type="checkbox"> Caribe 2792</div>
+
+        <h2>Áreas de negocios</h2>
+
+        <div class="task"><input type="checkbox"> EQUIPOS DEPORTIVOS - FABRICACION DE CANASTAS - SNACKS</div>
+        <div class="task"><input type="checkbox"> EVENTOS DEPORTIVOS</div>
+        <div class="task"><input type="checkbox"> VIAJES TURISTICOS</div>
+        <div class="task"><input type="checkbox"> CONSTRUCCION DE CANCHAS</div>
+        <div class="task"><input type="checkbox"> construirle al gobierno</div>
+        <div class="task"><input type="checkbox"> fabrica de canastas</div>
+        <div class="task"><input type="checkbox"> traer influencers</div>
+        <div class="task"><input type="checkbox"> tirar un disco en el pico duarte</div>
+        <div class="task"><input type="checkbox"> escuelas</div>
+        <div class="task"><input type="checkbox"> torneo</div>
+        <div class="task"><input type="checkbox"> diseño</div>
+        <div class="task"><input type="checkbox"> cotizar canasta</div>
+
+        <h2>Ultimate</h2>
+
+        <div class="task"><input type="checkbox"> https://www.diariolibre.com/deportes/mas-deportes/2025/12/09/dominicanos-se-destacan-en-el-panamericano-de-ultimate-2025/3372675</div>
+        <div class="task"><input type="checkbox"> https://colimdo.org/pagina/ultimate/</div>
+        <div class="task"><input type="checkbox"> https://www.instagram.com/dominicanaultimate/</div>
+
+        <h2>Ideas</h2>
+
+        <div class="task"><input type="checkbox"> vender otras cosas en la tienda</div>
+        <div class="task"><input type="checkbox"> simulador</div>
+    </div>
+    <div class="container">
+        <h1>Disc Golf Dominicana</h1>
+        <h2>Posibles actividades</h2>
+
+        <div class="task"><input type="checkbox"> Organización de torneos y eventos de disc golf.</div>
+        <div class="task"><input type="checkbox"> Diseño, construcción y mantenimiento de campos.</div>
+        <div class="task"><input type="checkbox"> Venta de discos, canastas y accesorios deportivos.</div>
+        <div class="task"><input type="checkbox"> Formación de jugadores y entrenadores.</div>
+        <div class="task"><input type="checkbox"> Clínicas y programas de iniciación.</div>
+        <div class="task"><input type="checkbox"> Gestión de clubes y ligas.</div>
+        <div class="task"><input type="checkbox"> Promoción del disc golf en escuelas, universidades, empresas y comunidades.</div>
+        <div class="task"><input type="checkbox"> Turismo deportivo y experiencias de disc golf.</div>
+        <div class="task"><input type="checkbox"> Patrocinios y representación de marcas deportivas.</div>
+    </div>
+
+</body>
+</html>
