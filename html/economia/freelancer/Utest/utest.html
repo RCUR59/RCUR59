@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,13 @@
     <title>U TEST</title>
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
     
+    <!-- CSS and JS files for uTest project management -->
+    <link rel="stylesheet" href="css/utest-proyectos.css">
+    <link rel="stylesheet" href="css/tema-utest.css?v=theme-2">
+    <link rel="stylesheet" href="../../../../css/action-icons.css?v=icons-2">
+    <script src="../../../../js/action-icons.js?v=icons-1" defer></script>
+    <script src="js/tema-utest.js?v=theme-1" defer></script>
+
     <style>
         :root {
             color-scheme: light;
@@ -199,15 +207,11 @@
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
-    <link rel="stylesheet" href="css/utest-proyectos.css">
-    <link rel="stylesheet" href="css/tema-utest.css?v=theme-2">
-    <link rel="stylesheet" href="../../../../css/action-icons.css?v=icons-2">
-    <script src="../../../../js/action-icons.js?v=icons-1" defer></script>
-    <script src="js/tema-utest.js?v=theme-1" defer></script>
-
+    
 </head>
 
 <body>
+    
     <aside class="container">
         <div class="utest-theme-row"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><span class="theme-icon theme-sun" aria-hidden="true">☀</span><span class="theme-icon theme-moon" aria-hidden="true">☾</span></button></div>
         <h1>TESTER ID</h1>
@@ -220,19 +224,9 @@
         <h1>TELEFONOS</h1>
         <p class="subtitle">809-982-3715</p>
         <ul>
-            <li>PRINCIPLES
-                <ul>
-                    <li>JOY</li>
-                    <li>INPIRATION</li>
-                    <li>SMALL PIECE OF TIME</li>
-                    <li>FOCUS</li>
-                    <li>WHATSAPP CLOSE</li>
-                    <li>CHAT GPT</li>
-                </ul>
-            </li>
             <li>TOOLS
                 <ul>
-                    <li>ICLOUD - PHOTOS</li>
+                    <li>ICLOUD - PHOTOS - AGREGAR AL PROYECTO</li>
                     <li>Convert MOV to MP4
                         <ul>
                             <li><a href="https://handbrake.fr/">https://handbrake.fr/</a></li>
@@ -277,26 +271,18 @@
             <section class="task-section" aria-labelledby="pendingHeading">
                 <h2 id="pendingHeading">Tareas generales <span class="count" id="pendingCount">5</span></h2>
                 <div class="task-list" id="pendingTasks">
+                    <label class="task"><input type="checkbox"><span>JOY</span></label>
                     <label class="task"><input type="checkbox"><span>E-mails</span></label>
                     <label class="task"><input type="checkbox"><span>Dashboard</span></label>
                     <label class="task"><input type="checkbox"><span>Slack - New Tasks</span></label>
                     <label class="task"><input type="checkbox"><span>AA Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
                     <label class="task"><input type="checkbox"><span>CJ Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
-                </div>
-                </div>
-            </section>
-
-        </div>
-
-            <section class="task-section" aria-labelledby="generalHeading">
-                <h2 id="generalHeading">General</h2>
-                <div class="task-list">
                     <label class="task"><input type="checkbox"><span>Cell Phone Clean</span></label>
                     <label class="task"><input type="checkbox"><span>Ubuntu para utest</span></label>
                     <label class="task"><input type="checkbox"><span>MSI</span></label>
                 </div>
+                </div>
             </section>
-        </div>
 
         <section class="utp-panel" id="misProyectosUtest" aria-labelledby="utpTitle">
             <div class="utp-heading"><div><p class="utp-kicker">ESPACIO DE TRABAJO</p><h2 id="utpTitle">Mis proyectos de uTest</h2><p>Cada proyecto abre su propia página con sus tareas y detalles.</p></div><button class="utp-primary" id="utpNewProject" data-icon-action="plus" aria-label="Crear proyecto" title="Crear proyecto" type="button">Crear proyecto</button></div>
@@ -312,9 +298,8 @@
 
     </main>
 
-
-
     <script src="js/utest-proyectos.js?v=project-card-link-1" defer></script>
+    
     <script>
         const pendingTasks = document.getElementById('pendingTasks');
         const completedTasks = document.getElementById('completedTasks');

@@ -1,6 +1,11 @@
 (() => {
   'use strict';
-  const API = '/api/utest.php', STORAGE = 'administrador.utest.projects.v1';
+
+  // URL del API que permite sincronizar y guardar los proyectos de uTest.
+  const API = 'ADMINISTRADOR/api/utest.php', 
+  // Clave de almacenamiento local para guardar los proyectos de uTest.
+  STORAGE = 'administrador.utest.projects.v1';
+
   const COMMON = ['Revisar instrucciones y criterios de aceptación','Confirmar el alcance y la fecha límite','Preparar dispositivo y entorno de prueba','Registrar resultados y evidencias solicitadas'];
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : `ut-${Date.now()}-${Math.random().toString(36).slice(2)}`;
