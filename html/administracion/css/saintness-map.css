@@ -1,0 +1,20 @@
+.saintness-page{min-height:calc(100vh - 65px)}
+.saintness-columns{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:16px;width:min(1500px,100%);margin:22px auto 30px;align-items:start}
+.saintness-column{min-width:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.saintness-column:nth-child(1){--saint-accent:#a95737}.saintness-column:nth-child(2){--saint-accent:#647fc2}.saintness-column:nth-child(3){--saint-accent:#62896e}
+.saintness-column-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.saintness-column-head h2{margin:0;color:var(--text);font-size:16px;letter-spacing:.04em}
+.saintness-column-head p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.saintness-add{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);cursor:pointer}
+.saintness-list{display:grid;gap:7px;margin-top:13px;min-height:90px}
+.saintness-task{display:flex;align-items:flex-start;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);cursor:grab}
+.saintness-task:active{cursor:grabbing}.saintness-task.dragging{opacity:.4}
+.saintness-task input{width:15px;height:15px;flex:none;margin:2px 0 0;accent-color:var(--saint-accent);cursor:pointer}
+.saintness-task-text{min-width:0;flex:1;color:var(--text);font-size:11px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.saintness-task.done .saintness-task-text{color:var(--muted);text-decoration:line-through}
+.saintness-task-actions{display:flex;flex:none;gap:2px}
+.saintness-task-actions button{width:27px;height:27px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer}
+.saintness-task-actions button:hover{background:var(--line)}
+.saintness-empty{margin:0;padding:16px 9px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:950px){.saintness-columns{grid-template-columns:repeat(2,minmax(250px,1fr))}}
+@media(max-width:620px){.saintness-columns{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:15px}.saintness-column{padding:14px}}

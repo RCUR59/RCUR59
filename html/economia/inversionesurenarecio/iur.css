@@ -1,0 +1,8 @@
+.panel-grid{grid-template-columns:minmax(0,1fr)}
+.task-panel{padding:clamp(16px,2vw,22px)}
+.panel-tools{display:flex;justify-content:flex-end;margin-top:10px}
+.text-button{width:auto;margin:0;padding:7px 10px;border:1px solid #e1e6e2;border-radius:8px;background:#fff;color:#748078;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.text-button:hover{background:#f6f8f6}
+html[data-theme="dark"] .text-button{background:#222b3b;border-color:#39445a;color:#d4dced}
+html[data-theme="dark"] .text-button:hover{background:#2a3548}
+@media(max-width:580px){.topbar{flex-wrap:wrap}.topbar-start{flex:1}.top-actions{margin-left:auto}.top-actions a{white-space:nowrap}}

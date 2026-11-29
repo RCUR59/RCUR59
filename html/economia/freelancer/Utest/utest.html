@@ -155,7 +155,20 @@
             transition: background .2s ease, border-color .2s ease;
         }
 
+        .utg-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+        .utg-heading h2 { margin:0; }
+        .utg-heading .utp-primary { width:auto; margin:0; padding:8px 11px; }
         .task:last-child { margin-bottom: 0; }
+        .utg-task-label { min-width:0; flex:1; overflow-wrap:anywhere; }
+        .utg-actions { display:flex; align-items:center; gap:4px; margin-left:auto; }
+        .utg-actions .icon-action { width:36px; height:36px; min-width:36px; flex-basis:36px; }
+        .task[draggable="true"] { cursor:grab; }
+        .task.utg-dragging { opacity:.45; }
+        .utg-actions .icon-action { background:transparent; border:0; color:#75829a; }
+        .utg-actions .icon-action:hover { background:transparent; color:#435bd4; }
+        html[data-theme="dark"] .utg-actions .icon-action { background:transparent; border:0; color:#a0abc0; }
+        html[data-theme="dark"] .utg-actions .icon-action:hover { background:transparent; color:#c2ccff; }
+        @media (max-width:600px) { .utg-actions { gap:2px; } .utg-actions .icon-action { width:32px;height:32px;min-width:32px;flex-basis:32px; } .task { gap:8px; padding:11px; } }
         .task:hover { border-color: #93c5fd; }
 
         .task input {
@@ -266,128 +279,109 @@
             </div>
             <p id="utestSaveStatus" class="utest-save-status" role="status">Los checks se guardan en este navegador.</p>
         </section>
+        
+        <!-- las tareas generales y termina justo antes de section id="misProyectosUtest". -->
 
         <div class="sections">
+
+            <!-- TAREAS PENDIENTES -->
             <section class="task-section" aria-labelledby="pendingHeading">
-                <h2 id="pendingHeading">Tareas generales <span class="count" id="pendingCount">5</span></h2>
+                <div class="utg-heading">
+                    <h2 id="pendingHeading">Tareas generales <span class="count" id="pendingCount">9</span></h2>
+                    <button class="utp-primary" id="utgAdd" type="button" data-icon-action="plus">Agregar tarea</button>
+                </div>
+
                 <div class="task-list" id="pendingTasks">
                     <label class="task"><input type="checkbox"><span>JOY</span></label>
-                    <label class="task"><input type="checkbox"><span>E-mails</span></label>
-                    <label class="task"><input type="checkbox"><span>Dashboard</span></label>
-                    <label class="task"><input type="checkbox"><span>Slack - New Tasks</span></label>
+
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" target="_blank" rel="noopener noreferrer">E-mails</a></span>
+                    </label>
+
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="https://platform.utest.com/dashboard" target="_blank" rel="noopener noreferrer">Dashboard</a></span>
+                    </label>
+
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="https://slack.com" target="_blank" rel="noopener noreferrer">Slack - New Tasks</a></span>
+                    </label>
+
                     <label class="task"><input type="checkbox"><span>AA Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
+
                     <label class="task"><input type="checkbox"><span>CJ Result Data: número de TC (Tester Entry)/ QM (NOT CLAIMED, INFO REQUEST o NEEDS REDO).</span></label>
-                    <label class="task"><input type="checkbox"><span>Cell Phone Clean</span></label>
+
                     <label class="task"><input type="checkbox"><span>Ubuntu para utest</span></label>
+
                     <label class="task"><input type="checkbox"><span>MSI</span></label>
-                </div>
+
+                    <label class="task"><input type="checkbox"><span><a href="https://www.icloud.com/photos/" target="_blank" rel="noopener noreferrer">Cell Phone Maintenance</a></span></label>
                 </div>
             </section>
 
+            <!-- TAREAS COMPLETADAS -->
+            <section class="task-section completed" aria-labelledby="completedHeading">
+                <h2 id="completedHeading">
+                    Tareas completadas
+                    <span class="count" id="completedCount">0</span>
+                </h2>
+
+                <div class="task-list" id="completedTasks"></div>
+
+                <p class="empty-message" id="emptyMessage">
+                    Todavía no has completado ninguna tarea.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- BOTÓN PARA REINICIAR LAS TAREAS -->
+        <button type="button" id="resetButton">
+            Reiniciar tareas
+        </button>
+
+
+        <!-- contenedor donde deben aparecer los proyectos: -->
         <section class="utp-panel" id="misProyectosUtest" aria-labelledby="utpTitle">
-            <div class="utp-heading"><div><p class="utp-kicker">ESPACIO DE TRABAJO</p><h2 id="utpTitle">Mis proyectos de uTest</h2><p>Cada proyecto abre su propia página con sus tareas y detalles.</p></div><button class="utp-primary" id="utpNewProject" data-icon-action="plus" aria-label="Crear proyecto" title="Crear proyecto" type="button">Crear proyecto</button></div>
-            <div class="utp-summary"><span><strong id="utpCount">0</strong> proyectos</span><label><span class="utp-sr-only">Buscar proyecto de uTest</span><input id="utpSearch" type="search" placeholder="Buscar proyecto…"></label></div>
+
+            <div class="utp-heading">
+                <div>
+                    <h2 id="utpTitle">Mis proyectos de uTest</h2>
+                </div>
+
+                <button class="utp-primary"
+                        id="utpNewProject"
+                        data-icon-action="plus"
+                        type="button">
+                    Crear proyecto
+                </button>
+            </div>
             <div class="utp-project-grid" id="utpProjectList"></div>
-            <div class="utp-empty" id="utpEmpty" hidden><strong>No hay proyectos para mostrar</strong><p>Agrega una ficha para organizar otro proyecto de uTest.</p><button class="utp-secondary" type="button" data-utp-create data-icon-action="plus" aria-label="Crear mi primer proyecto" title="Crear mi primer proyecto">Crear mi primer proyecto</button></div>
         </section>
 
+
+        <dialog class="utp-dialog" id="utgDialog"><form id="utgForm"><div class="utp-dialog-heading"><div><p class="utp-kicker">TAREAS GENERALES</p><h2 id="utgDialogTitle">Nueva tarea general</h2></div><button class="utp-close" type="button" data-utg-close aria-label="Cerrar">×</button></div><input id="utgId" type="hidden"><div class="utp-form-grid"><label class="utp-wide"><span>Nombre o detalle de la tarea *</span><textarea id="utgText" required rows="3" maxlength="2000"></textarea></label><label class="utp-wide"><span>Enlace (opcional)</span><input id="utgUrl" type="url" placeholder="https://"></label></div><div class="utp-dialog-actions"><button class="utp-secondary" type="button" data-utg-close>Cancelar</button><button class="utp-primary" id="utgSubmit" type="submit">Agregar tarea</button></div></form></dialog>
         <dialog class="utp-dialog" id="utpProjectDialog"><form id="utpProjectForm"><div class="utp-dialog-heading"><div><p class="utp-kicker">NUEVA FICHA</p><h2>Crear proyecto de uTest</h2></div><button class="utp-close" type="button" data-utp-close aria-label="Cerrar">×</button></div>
             <div class="utp-form-grid"><label><span>Nombre del proyecto *</span><input id="utpName" required maxlength="120" placeholder="Nombre que lo identifique"></label><label><span>Ciclo / prueba</span><input id="utpCycle" maxlength="180"></label><label><span>URL del proyecto</span><input id="utpUrl" type="url" placeholder="https://"></label><label><span>Dispositivo</span><input id="utpDevice" maxlength="120"></label><label><span>Idioma / región</span><input id="utpLocale" maxlength="100"></label><label><span>Fecha límite</span><input id="utpDeadline" type="date"></label><label class="utp-wide"><span>Notas e instrucciones</span><textarea id="utpNotes" rows="3" maxlength="2500"></textarea></label></div>
             <div class="utp-dialog-actions"><button class="utp-secondary" type="button" data-utp-close>Cancelar</button><button class="utp-primary" type="submit">Crear ficha</button></div>
         </form></dialog>
 
     </main>
-
+    
+    <!-- Carga de forma diferida el archivo JavaScript que gestiona los proyectos de uTest. -->
     <script src="js/utest-proyectos.js?v=project-card-link-1" defer></script>
     
-    <script>
-        const pendingTasks = document.getElementById('pendingTasks');
-        const completedTasks = document.getElementById('completedTasks');
-        const emptyMessage = document.getElementById('emptyMessage');
-        const totalTasks = document.querySelectorAll('.task').length;
-        const CHECKS_KEY = 'administrador.utest.legacyChecks.v1';
-        const checkboxes = [...document.querySelectorAll('.task input[type="checkbox"]')];
-        const savedStatus = document.getElementById('utestSaveStatus');
-        const keyCounts = new Map();
-
-        function taskKey(checkbox) {
-            const card = checkbox.closest('.task');
-            const section = checkbox.closest('.task-section');
-            const heading = section?.querySelector('h2')?.textContent.replace(/\s+/g, ' ').trim() || 'Tareas';
-            const content = card?.querySelector('span')?.textContent.replace(/\s+/g, ' ').trim() || card?.textContent.replace(/\s+/g, ' ').trim() || '';
-            const base = `${heading}::${content}`;
-            const occurrence = (keyCounts.get(base) || 0) + 1;
-            keyCounts.set(base, occurrence);
-            return `${base}::${occurrence}`;
-        }
-
-        checkboxes.forEach(checkbox => { checkbox.dataset.storageKey = taskKey(checkbox); });
-        function saveChecks() {
-            try {
-                const completed = checkboxes.filter(checkbox => checkbox.checked).map(checkbox => checkbox.dataset.storageKey);
-                localStorage.setItem(CHECKS_KEY, JSON.stringify(completed));
-                savedStatus.textContent = 'Checks guardados automáticamente en este navegador.';
-                savedStatus.classList.remove('save-error');
-            } catch (error) {
-                savedStatus.textContent = 'No se pudieron guardar los checks en este navegador.';
-                savedStatus.classList.add('save-error');
-                console.error('No se pudieron guardar las tareas de uTest.', error);
-            }
-        }
-
-        try {
-            const completedKeys = JSON.parse(localStorage.getItem(CHECKS_KEY) || '[]');
-            if (Array.isArray(completedKeys)) {
-                checkboxes.forEach(checkbox => {
-                    if (!completedKeys.includes(checkbox.dataset.storageKey)) return;
-                    checkbox.checked = true;
-                    completedTasks.appendChild(checkbox.closest('.task'));
-                });
-            }
-        } catch (error) {
-            savedStatus.textContent = 'No se pudieron leer los checks guardados.';
-            savedStatus.classList.add('save-error');
-            console.error('No se pudieron leer las tareas de uTest.', error);
-        }
-
-        function updateProgress() {
-            const completed = completedTasks.querySelectorAll('.task').length;
-            const pending = totalTasks - completed;
-            const percentage = totalTasks === 0 ? 0 : Math.round((completed / totalTasks) * 100);
-
-            document.getElementById('progressText').textContent = `${completed} de ${totalTasks} tareas completadas`;
-            document.getElementById('progressPercent').textContent = `${percentage}%`;
-            document.getElementById('progressBar').style.width = `${percentage}%`;
-            document.getElementById('progressTrack').setAttribute('aria-valuenow', completed);
-            document.getElementById('progressTrack').setAttribute('aria-valuemax', totalTasks);
-            document.getElementById('pendingCount').textContent = pending;
-            document.getElementById('completedCount').textContent = completed;
-            emptyMessage.hidden = completed > 0;
-        }
-
-        document.addEventListener('change', (event) => {
-            if (!event.target.matches('.task input[type="checkbox"]')) return;
-
-            const taskCard = event.target.closest('.task');
-            const destination = event.target.checked ? completedTasks : pendingTasks;
-            destination.appendChild(taskCard);
-            saveChecks();
-            updateProgress();
-        });
-
-        document.getElementById('resetButton').addEventListener('click', () => {
-            const allTasks = [...pendingTasks.querySelectorAll('.task'), ...completedTasks.querySelectorAll('.task')];
-            allTasks.forEach((taskCard) => {
-                taskCard.querySelector('input').checked = false;
-                pendingTasks.appendChild(taskCard);
-            });
-            saveChecks();
-            updateProgress();
-        });
-
-        updateProgress();
-    </script>
+    <script src="js/utest-tareas-generales.js?v=general-tasks-db-1" defer></script>
 
 </body>
 
 </html>
+
+
+
+
+
+
+

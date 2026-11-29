@@ -1,39 +1,105 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Economía</title>
-    <link rel="stylesheet" href="economia.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Economía | Administración personal</title>
+  <link rel="stylesheet" href="economia.css?v=dashboard-suave-2">
+  <link rel="stylesheet" href="freelancer/Utest/css/tema-utest.css">
+  <link rel="stylesheet" href="../../css/action-icons.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="topbar-start">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><span class="theme-icon theme-sun" aria-hidden="true">☀</span><span class="theme-icon theme-moon" aria-hidden="true">☾</span></button>
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Administración personal</span></a>
+    </div>
+    <a class="back-home" href="../index.html">← Volver al menú principal</a>
+  </header>
 
-    <h1>Economía</h1>
+  <main class="page">
+    <section class="hero">
+      <div><p class="eyebrow">RESUMEN DE TU ESPACIO</p><h1>Panel de economía</h1><p>Accede a tus áreas y mantén tus páginas importantes organizadas.</p></div>
+      <div class="hero-mark" aria-hidden="true">◈</div>
+    </section>
 
-    <h2>Morning Routine</h2>
+    <section class="overview" aria-label="Resumen de economía">
+      <article class="overview-card"><span class="overview-icon icon-areas">▦</span><div><small>Áreas disponibles</small><strong>4</strong></div></article>
+      <article class="overview-card"><span class="overview-icon icon-pages">↗</span><div><small>Páginas conservadas</small><strong id="resourceCount">7</strong></div></article>
+      <article class="overview-card"><span class="overview-icon icon-links">⌁</span><div><small>Enlaces organizados</small><strong id="customLinkCount">0</strong></div></article>
+    </section>
 
-    <ul>
-        <li><a href="http://127.0.0.1:5500/html/economia/freelancer/Utest/utest.html" target="_blank" rel="noopener noreferrer">U TEST</a></li>  
-        <li><a href="http://127.0.0.1:5500/html/economia/caribediscgolf.html" target="_blank" rel="noopener noreferrer">CARIBE DISC GOLF</a></li>
-        <li><a href="http://127.0.0.1:5500/html/economia/airtm.html" target="_blank" rel="noopener noreferrer">AIR TM</a></li>
-        <li><a href="http://127.0.0.1:5500/html/economia/inversionesurenarecio/iur.html" target="_blank" rel="noopener noreferrer">INVERSIONES UREÑA RECIO</a></li>
-        <li><a href="http://127.0.0.1:5500/html/economia/micro1.html" target="_blank" rel="noopener noreferrer">MICRO1</a></li>
-        <li><a href="http://127.0.0.1:5500/html/economia/freelancer/Utest/utest.html" target="_blank" rel="noopener noreferrer">NEW → FRELANCER FOOD IMAGE / </a></li>  
-        
-    </ul>
+    <section class="area-panel panel" aria-label="Áreas de economía">
+      <div class="section-heading"><div><p class="eyebrow">NAVEGACIÓN</p><h2>Tus áreas</h2><p>Selecciona un panel para ver y administrar sus páginas.</p></div></div>
+      <div class="area-grid">
+        <a class="area-card income" href="http://localhost/ADMINISTRADOR/html/economia/ingresos.html"><span class="area-icon" aria-hidden="true">↗</span><span class="area-copy"><strong>Ingresos</strong></span></a>
+        <a class="area-card expenses" href="http://localhost/ADMINISTRADOR/html/economia/gastos.html"><span class="area-icon" aria-hidden="true">↘</span><span class="area-copy"><strong>Gastos</strong></span></a>
+        <button class="area-card costs" type="button" data-area="costos"><span class="area-icon">◉</span><span class="area-copy"><strong>Costos</strong><small>Enlaces y páginas relacionados con tus costos</small></span><span class="area-arrow">Abrir área →</span></button>
+        <a class="area-card payments" href="http://localhost/ADMINISTRADOR/html/economia/pagos.html"><span class="area-icon">▤</span><span class="area-copy"><strong>Pagos</strong><small>Consulta y administra tus pagos programados</small></span><span class="area-arrow">Abrir área →</span></a>
+      </div>
+    </section>
 
-        <li>
-        <a href="http://127.0.0.1:5500/html/suplidores.html" target="_blank" rel="noopener noreferrer">Suplidores</a>
-        </li>
+    <section class="workspace panel" id="workspace" hidden>
+      <div class="section-heading"><div><p class="eyebrow">TUS ACCESOS</p><h2 id="areaTitle">Ingresos</h2><p id="areaDescription">Guarda aquí las páginas de esta área.</p></div><button class="primary-button" id="addLink" type="button"><span data-icon-action="plus"></span>Agregar enlace</button></div>
+      <div id="linkGrid" class="link-grid"></div>
+      <p class="empty-state" id="emptyState" hidden>Aún no has agregado enlaces a esta área.</p>
+    </section>
 
+    <section class="existing panel">
+      <div class="section-heading"><div><p class="eyebrow">TUS HERRAMIENTAS</p><h2>Herramientas y espacios de trabajo</h2><p>Se conservaron los enlaces que ya tenías en esta página.</p></div><button class="primary-button" id="addResource" type="button"><span data-icon-action="plus"></span>Agregar acceso</button></div>
+      <div class="link-grid" id="resourceGrid"></div>
+    </section>
+    <footer class="footer"><span>Administración personal · Economía</span><a href="../index.html">Volver al menú principal ↑</a></footer>
+  </main>
 
+  <dialog id="linkDialog" class="dialog">
+    <form id="linkForm" class="form">
+      <div><p class="eyebrow">ACCESO DEL ÁREA</p><h2 id="dialogTitle">Agregar enlace</h2></div>
+      <label>Nombre del acceso<input id="linkName" maxlength="100" required placeholder="Ej.: Banco o plataforma"></label>
+      <label>Dirección de la página<input id="linkUrl" maxlength="2048" required placeholder="https://..." inputmode="url"></label>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelLink">Cancelar</button><button type="submit" class="primary-button">Guardar</button></div>
+    </form>
+  </dialog>
 
-
-
-
-
+  <script src="freelancer/Utest/js/tema-utest.js"></script>
+  <script src="../../js/action-icons.js"></script>
+  <script>
+  (()=>{
+    'use strict';
+    const STORAGE_KEY='administrador.economia.enlaces.v1';
+    const originalResources=[
+      {id:'resource-utest',name:'U TEST',url:'freelancer/Utest/utest.html'},
+      {id:'resource-caribe',name:'CARIBE DISC GOLF',url:'caribediscgolf/caribediscgolf.html'},
+      {id:'resource-airtm',name:'AIR TM',url:'airtm.html'},
+      {id:'resource-iur',name:'INVERSIONES UREÑA RECIO',url:'inversionesurenarecio/iur.html'},
+      {id:'resource-micro1',name:'MICRO1',url:'micro1.html'},
+      {id:'resource-food',name:'NEW → FRELANCER FOOD IMAGE /',url:'freelancer/Utest/utest.html'},
+      {id:'resource-suplidores',name:'Suplidores',url:'../suplidores.html'}
+    ];
+    const areaNames={ingresos:'Ingresos',gastos:'Gastos',costos:'Costos'};
+    let data={areas:{ingresos:[],gastos:[],costos:[]},resources:originalResources.map(item=>({...item}))};
+    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&saved.areas&&Array.isArray(saved.resources))data=saved;}catch{}
+    const workspace=document.getElementById('workspace');
+    const linkGrid=document.getElementById('linkGrid');
+    let activeArea=null,editingId=null,editingCollection=null;
+    function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch{alert('No se pudo guardar en este navegador. Revisa el espacio disponible.');}updateSummary();}
+    function updateSummary(){document.getElementById('resourceCount').textContent=data.resources.length;document.getElementById('customLinkCount').textContent=Object.values(data.areas).reduce((total,links)=>total+links.length,0);}
+    function validAddress(value){const address=value.trim();if(/^(https?:\/\/)/i.test(address))return true;if(/^(\.\.\/|\.\/|\/)[^\s]*$/.test(address))return true;return false;}
+    function iconButton(action,label,handler){const button=document.createElement('button');button.type='button';button.className='icon-button';window.AdminActionIcons?.apply(button,action,label);button.addEventListener('click',handler);return button;}
+    function makeLinkCard(item,isResource=false){const card=document.createElement('article');card.className='link-card';const main=document.createElement('a');main.className='link-main';main.href=item.url;main.target='_blank';main.rel='noopener noreferrer';const icon=document.createElement('span');icon.className='link-symbol';icon.textContent=isResource?'↗':'⌁';const copy=document.createElement('span');copy.className='link-copy';const title=document.createElement('strong');title.textContent=item.name;const path=document.createElement('small');path.textContent=isResource?'Espacio de trabajo':'Enlace guardado';copy.append(title,path);const arrow=document.createElement('span');arrow.className='link-arrow';arrow.textContent='↗';main.append(icon,copy,arrow);card.append(main);const collection=isResource?'resources':activeArea;const actions=document.createElement('div');actions.className='link-actions';actions.append(iconButton('edit',`Editar ${item.name}`,()=>openDialog(item,collection)),iconButton('trash',`Eliminar ${item.name}`,()=>removeLink(item,collection)));card.append(actions);return card;}
+    function renderResources(){const grid=document.getElementById('resourceGrid');grid.replaceChildren(...data.resources.map(item=>makeLinkCard(item,true)));}
+    function renderArea(){const links=data.areas[activeArea]||[];document.getElementById('areaTitle').textContent=areaNames[activeArea];document.getElementById('areaDescription').textContent=`Administra aquí los enlaces de ${areaNames[activeArea].toLowerCase()}.`;linkGrid.replaceChildren(...links.map(item=>makeLinkCard(item)));document.getElementById('emptyState').hidden=links.length>0;workspace.hidden=false;workspace.scrollIntoView({behavior:'smooth',block:'start'});}
+    document.querySelectorAll('[data-area]').forEach(button=>button.addEventListener('click',()=>{activeArea=button.dataset.area;renderArea();}));
+    function openDialog(item=null,collection=activeArea){editingId=item?.id||null;editingCollection=collection;document.getElementById('linkForm').reset();document.getElementById('dialogTitle').textContent=item?'Editar enlace':'Agregar enlace';document.getElementById('linkName').value=item?.name||'';document.getElementById('linkUrl').value=item?.url||'';document.getElementById('linkDialog').showModal();}
+    function removeLink(item,collection=activeArea){const collectionName=collection==='resources'?'Herramientas y espacios de trabajo':areaNames[collection];if(!confirm(`¿Eliminar el acceso “${item.name}” de ${collectionName}?`))return;if(collection==='resources')data.resources=data.resources.filter(link=>link.id!==item.id);else data.areas[collection]=data.areas[collection].filter(link=>link.id!==item.id);persist();if(collection==='resources')renderResources();else renderArea();}
+    document.getElementById('addLink').addEventListener('click',()=>openDialog(null,activeArea));
+    document.getElementById('addResource').addEventListener('click',()=>openDialog(null,'resources'));
+    document.getElementById('cancelLink').addEventListener('click',()=>document.getElementById('linkDialog').close());
+    document.getElementById('linkForm').addEventListener('submit',event=>{event.preventDefault();const name=document.getElementById('linkName').value.trim();const url=document.getElementById('linkUrl').value.trim();if(!validAddress(url)){alert('Escribe una dirección http://, https:// o una ruta local válida.');return;}const links=editingCollection==='resources'?data.resources:data.areas[editingCollection];if(editingId){const item=links.find(link=>link.id===editingId);if(item){item.name=name;item.url=url;}}else{links.push({id:`link-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,name,url});}persist();document.getElementById('linkDialog').close();if(editingCollection==='resources')renderResources();else{activeArea=editingCollection;renderArea();}});
+    renderResources();updateSummary();
+  })();
+  </script>
 </body>
-
 </html>

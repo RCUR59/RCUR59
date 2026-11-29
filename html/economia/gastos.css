@@ -1,0 +1,1 @@
+.expense-grid{grid-template-columns:minmax(0,1fr)}.expense-grid .task-panel{width:100%;max-width:940px;margin-inline:auto}.expense-mark{color:#798a7e}html[data-theme="dark"] .expense-mark{color:#c0d0c5}@media(max-width:580px){.expense-grid .task-panel{max-width:none}}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fb">
+  <title>Principios | Administración</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  <link rel="stylesheet" href="../../css/action-icons.css?v=icons-2">
+  <link rel="stylesheet" href="css/principios-dashboard.css?v=dashboard-2">
+  <script src="../../js/action-icons.js?v=icons-1" defer></script>
+  <script src="js/principios-dashboard.js?v=dashboard-2" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Administración personal</span></a><div class="topbar-actions"><a href="../index.html">← Menú principal</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">☀</button></div></div></header>
+<main class="page">
+  <section class="hero"><div><p class="eyebrow">ESPACIO DE PRINCIPIOS</p><h1>Mi dashboard</h1><p>Accede a tus páginas y mantén a la vista tus tareas principales.</p></div></section>
+  <nav class="shortcut-grid" aria-label="Páginas de Principios">
+    <a class="shortcut" href="partida.html#principiosPage"><span class="shortcut-icon">✦</span><strong>Partida</strong><span>Etapas y mapa de principios</span></a>
+    <a class="shortcut" href="partida.html#insidePage"><span class="shortcut-icon">◉</span><strong>INSIDE</strong><span>Calma, atención y acciones</span></a>
+    <a class="shortcut" href="partida.html#outsidePage"><span class="shortcut-icon">◎</span><strong>OUTSIDE</strong><span>Enfoque y proyectos</span></a>
+    <a class="shortcut" href="partida.html#saintnessPage"><span class="shortcut-icon">◇</span><strong>SAINTNESS</strong><span>SAINTNESS, GAME y NEW WAY</span></a>
+  </nav>
+  <section class="tasks-board" aria-labelledby="mainTasksTitle">
+    <div class="board-heading"><div><h2 id="mainTasksTitle">Tareas principales</h2><p>Marca una tarea para moverla entre pendientes y realizadas. Arrastra para cambiar su orden.</p></div><button class="add-button" id="addTask" type="button" aria-label="Agregar tarea" title="Agregar tarea">＋</button></div>
+    <div class="lists-grid">
+      <section class="task-column"><div class="column-heading"><h3>Pendientes</h3><span class="count" id="pendingCount">0</span></div><div class="task-list" id="pendingList" data-done="0"></div></section>
+      <section class="task-column"><div class="column-heading"><h3>Tareas realizadas</h3><span class="count" id="completedCount">0</span></div><div class="task-list" id="completedList" data-done="1"></div></section>
+    </div><p class="save-status" id="saveStatus" role="status">Conectando con la base de datos…</p>
+  </section>
+  <footer class="footer">Administración personal · Dashboard de Principios</footer>
+</main>
+<dialog class="task-dialog" id="taskDialog"><form id="taskForm"><div class="dialog-head"><div><p class="eyebrow">TAREAS PRINCIPALES</p><h2 id="taskDialogTitle">Nueva tarea</h2></div><button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button></div><input id="taskId" type="hidden"><label><span>Nombre o descripción *</span><textarea id="taskText" required maxlength="2000" rows="4"></textarea></label><label><span>Enlace (opcional)</span><input id="taskUrl" type="url" maxlength="2048" placeholder="https://"></label><div class="dialog-actions"><button type="button" data-close>Cancelar</button><button class="primary" type="submit">Guardar tarea</button></div></form></dialog>
+</body>
+</html>

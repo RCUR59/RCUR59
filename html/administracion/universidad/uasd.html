@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <title>UASD | Universidad y materias</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  <link rel="stylesheet" href="../../css/action-icons.css?v=icons-2">
+  <link rel="stylesheet" href="../css/tareas.css?v=uasd-db-1">
+  <script src="../../js/action-icons.js?v=icons-1" defer></script>
+  <script src="../js/tareas.js?v=uasd-db-1" defer></script>
+</head>
+<body data-institution="UASD">
+  <header class="topbar"><div class="topbar-inner">
+    <a class="back-link" href="../../index.html" aria-label="Volver al menú principal">← Menú principal</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span></button>
+  </div></header>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-heading"><div><p class="eyebrow">UNIVERSIDAD AUTÓNOMA DE SANTO DOMINGO · UASD</p><h1>UASD</h1><p class="hero-copy">Administra tus materias, clases y actividades universitarias.</p></div><button class="primary-button add-subject" id="addSubject" type="button"><span aria-hidden="true">＋</span> Agregar materia</button></div>
+      <div class="overview">
+        <div class="progress-card"><div class="progress-label"><span id="progressText">Conectando con la base de datos…</span><strong id="progressPercent">—</strong></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progreso general de tareas" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="progressBar"></span></div><p id="saveStatus" role="status">Cargando materias y tareas…</p></div>
+        <div class="summary-card"><span class="summary-icon">▤</span><div><strong id="subjectCount">0</strong><span>materias</span></div></div>
+        <div class="summary-card"><span class="summary-icon">✓</span><div><strong id="taskCount">0</strong><span>tareas</span></div></div>
+      </div>
+    </section>
+    <section class="subject-grid" id="subjectGrid" aria-label="Paneles de materias"></section>
+    <div class="empty-state" id="emptyState" hidden><span>▤</span><h2>Aún no hay materias</h2><p>Agrega una materia para empezar a organizar tus actividades.</p><button class="primary-button" type="button" data-empty-add>＋ Agregar materia</button></div>
+  </main>
+
+  <dialog class="app-dialog" id="subjectDialog"><form id="subjectForm">
+    <div class="dialog-head"><div><p class="eyebrow">DATOS DE CLASE</p><h2 id="subjectDialogTitle">Nueva materia</h2></div><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div>
+    <input type="hidden" id="subjectId">
+    <label><span>Nombre de la materia *</span><input id="subjectName" required maxlength="180" autocomplete="off"></label>
+    <label><span>Profesor</span><input id="subjectProfessor" maxlength="180" autocomplete="off"></label>
+    <label><span>Código de la materia</span><input id="subjectCode" maxlength="100" autocomplete="off"></label>
+    <label><span>Horario, sección y aula</span><textarea id="subjectClass" rows="3" maxlength="500"></textarea></label>
+    <label><span>Enlace del aula virtual</span><input id="subjectUrl" type="url" maxlength="1000" placeholder="https://"></label>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar materia</button></div>
+  </form></dialog>
+
+  <dialog class="app-dialog task-dialog" id="taskDialog"><form id="taskForm">
+    <div class="dialog-head"><div><p class="eyebrow">ACTIVIDAD ACADÉMICA</p><h2 id="taskDialogTitle">Nueva tarea</h2></div><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div>
+    <input type="hidden" id="taskId">
+    <label><span>Materia *</span><select id="taskSubject" required></select></label>
+    <label><span>Nombre o descripción *</span><textarea id="taskDescription" required rows="4" maxlength="2000"></textarea></label>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar tarea</button></div>
+  </form></dialog>
+</body>
+</html>
+

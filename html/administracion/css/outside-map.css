@@ -1,0 +1,14 @@
+.outside-page{min-height:calc(100vh - 65px)}
+.outside-map{position:relative;width:1800px;height:1700px;margin:0 auto}
+.outside-center{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:172px;height:172px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#4776c4;color:#fff;font-size:27px;letter-spacing:.04em;box-shadow:0 9px 30px #162c5428}
+.outside-nodes{position:absolute;inset:0}
+.outside-node{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:stretch;width:178px;height:178px;padding:14px 12px 11px;overflow:hidden;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:hsl(var(--node-hue) 58% 45%);color:#fff;box-shadow:0 5px 18px #1b1b1b2a}
+.outside-node .inside-node-title{font-size:9px;line-height:1.13}
+.outside-node .inside-node-head{min-height:25px}
+.outside-node .inside-task{font-size:7.5px;line-height:1.15}
+.outside-node .inside-task input{width:9px;height:9px}
+.outside-node .inside-task-actions .inside-icon-button{width:16px;height:16px;min-width:16px}
+.outside-node .inside-task-actions .inside-icon-button svg{width:10px;height:10px}
+.outside-page .inside-map-wrap{padding-top:18px}
+html[data-theme="dark"] .outside-center{box-shadow:0 10px 32px #03071280}
+@media(max-width:760px){.outside-map{margin-left:0}.outside-node{width:160px;height:160px;padding:12px 10px 9px}.outside-center{width:150px;height:150px;font-size:23px}}
