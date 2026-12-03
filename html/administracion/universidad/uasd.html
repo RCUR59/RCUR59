@@ -8,29 +8,117 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
   <link rel="stylesheet" href="../../css/action-icons.css?v=icons-2">
   <link rel="stylesheet" href="../css/tareas.css?v=uasd-db-1">
+  <style>
+    .quick-links-panel{max-width:1180px;margin:18px auto;padding:16px 20px;border:1px solid #dfe4ec;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(25,39,65,.06)}
+    .quick-links-panel nav{display:flex;flex-wrap:wrap;gap:10px}
+    .quick-links-panel a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #e1e6ef;border-radius:10px;color:#26364d;text-decoration:none;font-weight:700;font-size:.9rem;transition:background .18s ease,border-color .18s ease}
+    .quick-links-panel a:hover{background:#f1f5fb;border-color:#b9c9e2}
+    html[data-theme="dark"] .quick-links-panel{background:#1b2432;border-color:#354154}
+    html[data-theme="dark"] .quick-links-panel a{color:#e6edf7;border-color:#354154}
+    html[data-theme="dark"] .quick-links-panel a:hover{background:#273449;border-color:#526782}
+    .resource-panel{max-width:1180px;margin:18px auto 32px;padding:20px;border:1px solid #dfe4ec;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(25,39,65,.06)}
+    .resource-panel h2{margin:0 0 6px;color:#26364d;font-size:1.2rem}
+    .resource-intro{margin:0 0 16px;color:#65738a;line-height:1.5}
+    .resource-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+    .resource-list a{display:block;height:100%;box-sizing:border-box;padding:14px;border:1px solid #e1e6ef;border-radius:12px;color:#26364d;text-decoration:none}
+    .resource-list a:hover{background:#f1f5fb;border-color:#b9c9e2}
+    .resource-list strong,.resource-list span{display:block}
+    .resource-list span{margin-top:5px;color:#65738a;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+    html[data-theme="dark"] .resource-panel{background:#1b2432;border-color:#354154}
+    html[data-theme="dark"] .resource-panel h2,html[data-theme="dark"] .resource-list a{color:#e6edf7}
+    html[data-theme="dark"] .resource-intro,html[data-theme="dark"] .resource-list span{color:#aebbd0}
+    html[data-theme="dark"] .resource-list a{border-color:#354154}
+    html[data-theme="dark"] .resource-list a:hover{background:#273449;border-color:#526782}
+    @media(max-width:1220px){.quick-links-panel{margin:18px 20px}}
+    @media(max-width:1220px){.resource-panel{margin:18px 20px 32px}}
+  </style>
   <script src="../../js/action-icons.js?v=icons-1" defer></script>
   <script src="../js/tareas.js?v=uasd-db-1" defer></script>
 </head>
 <body data-institution="UASD">
-  <header class="topbar"><div class="topbar-inner">
-    <a class="back-link" href="../../index.html" aria-label="Volver al menú principal">← Menú principal</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span></button>
-  </div></header>
+  
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../../index.html" aria-label="Volver al menú principal">← Menú principal</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+      <span class="theme-sun" aria-hidden="true">☀</span>
+      <span class="theme-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+  <section class="quick-links-panel" aria-label="Enlaces rápidos de UASD">
+    <nav aria-label="Enlaces universitarios">
+      <a href="https://aulavirtual.uasd.edu.do/" target="_blank" rel="noopener noreferrer">Aula</a>
+      <a href="https://autoservicio.uasd.edu.do/" target="_blank" rel="noopener noreferrer">Autoservicio</a>
+      <a href="https://uasd.edu.do/" target="_blank" rel="noopener noreferrer">Principal</a>
+      <a href="https://uasd.edu.do/" target="_blank" rel="noopener noreferrer">Pensul</a>
+    </nav>
+  </section>
+
   <main class="page-shell">
     <section class="hero">
-      <div class="hero-heading"><div><p class="eyebrow">UNIVERSIDAD AUTÓNOMA DE SANTO DOMINGO · UASD</p><h1>UASD</h1><p class="hero-copy">Administra tus materias, clases y actividades universitarias.</p></div><button class="primary-button add-subject" id="addSubject" type="button"><span aria-hidden="true">＋</span> Agregar materia</button></div>
+      <div class="hero-heading"><div><p class="eyebrow">UNIVERSIDAD AUTÓNOMA DE SANTO DOMINGO · UASD</p><h1>UASD</h1><p class="hero-copy">Administra tus materias, clases y actividades universitarias. matrícula: 100622888</p></div><button class="primary-button add-subject" id="addSubject" type="button"><span aria-hidden="true">＋</span> Agregar materia</button></div>
       <div class="overview">
         <div class="progress-card"><div class="progress-label"><span id="progressText">Conectando con la base de datos…</span><strong id="progressPercent">—</strong></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progreso general de tareas" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="progressBar"></span></div><p id="saveStatus" role="status">Cargando materias y tareas…</p></div>
         <div class="summary-card"><span class="summary-icon">▤</span><div><strong id="subjectCount">0</strong><span>materias</span></div></div>
         <div class="summary-card"><span class="summary-icon">✓</span><div><strong id="taskCount">0</strong><span>tareas</span></div></div>
       </div>
     </section>
-    <section class="subject-grid" id="subjectGrid" aria-label="Paneles de materias"></section>
+    
+    <section 
+    class="subject-grid" id="subjectGrid" aria-label="Paneles de materias">
+
+    </section>
+    
+    <section 
+    class="informacion-grid" id="informacionGrid" aria-label="Paneles de información">
+      <h2>Empleo de profesor</h2>
+      <ul>
+        <li>Informática</li>
+        <li>Inglés</li>
+        <li>Matemática</li>
+      </ul>
+      <h2>Recursos</h2>
+      <ul>
+        <li><a href="https://ssb.uasd.edu.do/PROD/bwckctlg.p_disp_listcrse?term_in=202320&subj_in=INF&crse_in=2060&schd_in=TEO" target="_blank" rel="noopener noreferrer">Horario de clases</a></li>
+        <li><a href="https://uasd.tuxpc.net/buscar/index/7/1///" target="_blank" rel="noopener noreferrer">Búsqueda de materias</a></li>
+        <li><a href="https://www.nuevosemestre.com/" target="_blank" rel="noopener noreferrer">Nuevo semestre</a></li>
+      </ul>
+      <h2>Procesos</h2>
+      <ul>
+        <li>INSCRIPCIÓN</li>
+        <li>TEACHER - CONTACT</li>
+        <li>WHATAPP GROUP</li>
+        <li>PROGRAMA</li>
+        <li>LIBRO - FISICO</li>
+        <li>LIBRO - ELECTRONICO</li>
+        <li>RUNNING</li>
+      </ul>
+      <h2>Transferencias</h2>
+      <ul>
+        <li>TRANSFERENCIA</li>
+        <li>UAPA</li>
+        <li>OYM</li>
+        <li>PUCMM</li>
+        <li>UTESA</li>
+        <li>SANTODOMINGO IT</li>
+        <li>ITLA</li>
+      </ul>
+
+    </section>
+
+
     <div class="empty-state" id="emptyState" hidden><span>▤</span><h2>Aún no hay materias</h2><p>Agrega una materia para empezar a organizar tus actividades.</p><button class="primary-button" type="button" data-empty-add>＋ Agregar materia</button></div>
+  
   </main>
 
   <dialog class="app-dialog" id="subjectDialog"><form id="subjectForm">
-    <div class="dialog-head"><div><p class="eyebrow">DATOS DE CLASE</p><h2 id="subjectDialogTitle">Nueva materia</h2></div><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="dialog-head">
+      <div>
+      <p class="eyebrow">DATOS DE CLASE</p>
+      <h2 id="subjectDialogTitle">Nueva materia</h2>
+      </div>
+      <button class="close-button" type="button" data-close aria-label="Cerrar">×</button>
+    </div>
     <input type="hidden" id="subjectId">
     <label><span>Nombre de la materia *</span><input id="subjectName" required maxlength="180" autocomplete="off"></label>
     <label><span>Profesor</span><input id="subjectProfessor" maxlength="180" autocomplete="off"></label>
@@ -38,7 +126,8 @@
     <label><span>Horario, sección y aula</span><textarea id="subjectClass" rows="3" maxlength="500"></textarea></label>
     <label><span>Enlace del aula virtual</span><input id="subjectUrl" type="url" maxlength="1000" placeholder="https://"></label>
     <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar materia</button></div>
-  </form></dialog>
+  </form>
+  </dialog>
 
   <dialog class="app-dialog task-dialog" id="taskDialog"><form id="taskForm">
     <div class="dialog-head"><div><p class="eyebrow">ACTIVIDAD ACADÉMICA</p><h2 id="taskDialogTitle">Nueva tarea</h2></div><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div>
@@ -46,7 +135,10 @@
     <label><span>Materia *</span><select id="taskSubject" required></select></label>
     <label><span>Nombre o descripción *</span><textarea id="taskDescription" required rows="4" maxlength="2000"></textarea></label>
     <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar tarea</button></div>
-  </form></dialog>
+  </form>
+  </dialog>
+
 </body>
+
 </html>
 

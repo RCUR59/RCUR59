@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Tablero | Administración personal</title>
+  <link rel="stylesheet" href="./css/tablero.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("administrador.proyectos.theme")==="dark"?"dark":"light"}catch{}</script>
+</head>
+
+<body>
+<div class="shell" id="dashboardShell">
+  
+    <header class="global-bar">
+    <div class="bar-start">
+      <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer o expandir menú">☰</button>
+      <a class="brand" href="#inicio" aria-label="Administración personal, inicio"><span class="brand-mark">A</span><span class="brand-name">Administración personal</span></a>
+    </div>
+    
+    <div class="bar-tools" aria-label="Herramientas globales">
+      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span aria-hidden="true" class="theme-sun">☀</span><span aria-hidden="true" class="theme-moon">☾</span></button>
+    </div>
+  
+  </header>
+ 
+ 
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="nav-caption">ESPACIO DE TRABAJO</div>
+        <nav class="side-nav">
+          <a class="nav-item" href="./index.html" title="Inicio"><span class="nav-icon">⌂</span><span class="nav-text">Inicio</span></a>
+          <a class="nav-item" href="./administracion.html" title="Administración"><span class="nav-icon">▦</span><span class="nav-text">Administración</span></a>
+          <a class="nav-item" href="./economia.html" title="Economía"><span class="nav-icon">◫</span><span class="nav-text">Economía</span></a>
+          <a class="nav-item" href="./freelancer.html" title="Freelancer"><span class="nav-icon">◇</span><span class="nav-text">Freelancer</span></a>
+          <a class="nav-item" href="./salud.html" title="Salud"><span class="nav-icon">♡</span><span class="nav-text">Salud</span></a>
+          <a class="nav-item active" href="./configuracion.html" aria-current="page" title="Configuración"><span class="nav-icon">⚙</span><span class="nav-text">Configuración</span></a>
+        </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span class="nav-text">Módulos de tu administrador</span></div>
+    </aside>
+    
+    <main class="main-content" id="inicio">
+      
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">PÁGINA PRINCIPAL</p><h1>Tu espacio de trabajo</h1>
+          <p class="welcome-copy">Accede a tus módulos y continúa con tus actividades desde un mismo lugar.</p>
+        </div>
+      </section>
+
+      <section class="widget-grid" aria-label="Paneles del tablero">
+      <article class="widget focus-widget configuration-widget" id="enlaces" data-search="enlaces links páginas agregar configurar">
+          <div class="widget-head"><span class="widget-icon" aria-hidden="true">↗</span><div><p class="widget-kicker">ACCESOS PERSONALIZADOS</p><h2>Panel de enlaces</h2></div></div>
+          <p class="widget-description">Agrega enlaces y elige en qué página quieres mostrarlos.</p>
+          <form class="config-actions" aria-label="Agregar un enlace">
+            <label for="linkName">Nombre del enlace</label>
+            <input id="linkName" name="linkName" type="text" placeholder="Ej. Mi calendario" required>
+            <label for="linkUrl">Dirección (URL)</label>
+            <input id="linkUrl" name="linkUrl" type="url" placeholder="https://ejemplo.com" required>
+            <label for="linkPage">Página donde agregarlo</label>
+            <select id="linkPage" name="linkPage">
+              <option value="inicio">Inicio</option>
+              <option value="administracion">Administración</option>
+              <option value="economia">Economía</option>
+              <option value="freelancer">Freelancer</option>
+              <option value="salud">Salud</option>
+            </select>
+            <button class="secondary-button" type="submit">Agregar enlace</button>
+          </form>
+          <div class="config-status" id="linkStatus" role="status" aria-live="polite"></div>
+      </article>
+
+        <article class="widget focus-widget configuration-widget" id="configuracion" data-search="tareas cíclicas recurrentes lista rutinas">
+          <div class="widget-head"><span class="widget-icon">↻</span><div><p class="widget-kicker">ORGANIZACIÓN DE RUTINAS</p><h2>Lista de tareas cíclicas</h2></div></div>
+          <p class="widget-description">Organiza tus tareas recurrentes y conserva una copia de tu lista para mantener tus rutinas al día.</p>
+          <div class="config-actions"><button class="secondary-button" id="backupButton" type="button">Guardar lista de tareas</button><button class="secondary-button" id="restoreButton" type="button">Recuperar lista de tareas</button><input id="backupFileInput" type="file" accept=".json,application/json" hidden></div>
+          <p class="config-status" id="backupStatus" role="status" aria-live="polite"></p>
+      </article>
+      
+        <article class="widget focus-widget configuration-widget" id="materias" data-search="materias universidad asignaturas tareas trabajos entregas">
+          <div class="widget-head"><span class="widget-icon" aria-hidden="true">▤</span><div><p class="widget-kicker">ORGANIZACIÓN ACADÉMICA</p><h2>Paneles de tareas por materia</h2></div></div>
+          <p class="widget-description">Organiza las tareas, trabajos y fechas de entrega de cada una de tus materias universitarias en su propio panel.</p>
+          <p class="config-status" role="status">Aún no hay materias. Aquí podrás consultar las tareas de cada materia.</p>
+      </article>
+      
+      <article class="widget focus-widget configuration-widget" id="configuracion" data-search="configuración copias respaldo seguridad descargar restaurar">
+          <div class="widget-head"><span class="widget-icon">⚙</span><div><p class="widget-kicker">PREFERENCIAS Y DATOS</p><h2>Configuración</h2></div></div>
+          <p class="widget-description">Descarga una copia de seguridad o restaura una copia guardada anteriormente.</p>
+          <div class="config-actions"><button class="secondary-button" id="backupButton" type="button">Descargar copia</button><button class="secondary-button" id="restoreButton" type="button">Restaurar copia</button><input id="backupFileInput" type="file" accept=".json,application/json" hidden></div>
+          <p class="config-status" id="backupStatus" role="status" aria-live="polite"></p>
+      </article>
+    
+    </section>
+        
+
+
+      <p class="no-results" id="noResults" hidden>No se encontraron módulos con ese nombre.</p>
+      <footer class="page-footer"><span>Administración personal</span><a href="#inicio">Volver al inicio ↑</a></footer>
+    </main>
+  </div>
+
+</div>
+
+<script src="./js/tablero.js" defer></script>
+<script src="./js/configuracion.js?v=1" defer></script>
+
+</body>
+</html>

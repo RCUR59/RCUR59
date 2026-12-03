@@ -82,6 +82,79 @@
         button:hover {
             background: #1d4ed8;
         }
+
+        .strategy-container {
+            max-width: 500px;
+            margin: 30px auto 0;
+            padding: 30px;
+            overflow-x: hidden;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .strategy-container h2 {
+            margin: 0 0 20px;
+            color: #475569;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .strategy-status {
+            color: #16a34a;
+        }
+
+        .strategy-grid {
+            max-width: 1030px;
+            margin: 30px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .strategy-grid .strategy-container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 800px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .strategy-flow {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .strategy-step {
+            display: flex;
+            align-items: center;
+            min-height: 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .strategy-step::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            border-radius: 4px;
+            background: #2563eb;
+        }
     </style>
 </head>
 
@@ -95,12 +168,13 @@
 
             <div class="task">
                 <input type="checkbox" onchange="updateProgress()">
-                <a href="https://www.amazon.com/gp/css/gc/balance?ref_=ya_d_c_gc" target="_blank" rel="noopener noreferrer">ESTUDIAR TARJETAS DE AMAZON</a>
+                <a href="https://www.amazon.com/gp/css/gc/balance?ref_=ya_d_c_gc" target="_blank" rel="noopener noreferrer">ESTUDIAR TARJETAS DE AMAZON - pureba 10 usd</a>
             </div>
             <div class="task">
                 <input type="checkbox" onchange="updateProgress()">
                 <h3>https://gameflip.com/ - https://www.youtube.com/watch?v=8Xljp0y4XfU</h3>
             </div>
+
             <div class="task">
                 <input type="checkbox" onchange="updateProgress()">
                 VERIFICAR NUEVOS METODOS DE PAGO
@@ -115,6 +189,55 @@
                 <input type="checkbox" onchange="updateProgress()">
                 ESTUDIAR ESTRATEJJIAS DE USAR TARJETA DE CREDITO 
             </div>
+
+    </div>
+
+    <div class="strategy-grid">
+        
+        <section class="strategy-container" aria-labelledby="strategy-title" style="background: #dcfce7;">
+            <h2 id="strategy-title">Tarjeta Virtual</h2>
+            <h3 class="strategy-status">Funcionando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - PayPal - 3% </li>
+                <li class="strategy-step">2 - Cuenta virtual</li>
+                <li class="strategy-step">3 - Tarjeta virtual</li>
+                <li class="strategy-step">4 - Pagar con el iPhone</li>
+            </ol>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="strategy-title" style="background: #dcfce7;">
+            <h2 id="strategy-title">Compra en Amazon</h2>
+            <h3 class="strategy-status">Funcionando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Amazon USD (Tarjeta Digital) - 1 Tarjeta</li>
+                <li class="strategy-step">3 - Pagar una compra internacional</li>
+            </ol>
+        </section>
+        
+        <section class="strategy-container" aria-labelledby="strategy-title">
+            <h2 id="strategy-title">Vender Gif Card Amazon</h2>
+            <h3 style="color: #92400e;">Probando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Amazon USD (Tarjeta Digital) - 1 Tarjeta</li>
+                <li class="strategy-step">3 - gameflip.com</li>
+            </ol>
+        </section>
+        
+        <section class="strategy-container" aria-labelledby="strategy-title">
+            <h2 id="strategy-title">Mio Card Reader</h2>
+            <h3 style="color: #92400e;">Probando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Tarjeta virtual</li>
+                <li class="strategy-step">3 - Mio Card Reader</li>
+                <li class="strategy-step">4 - Mio Debit Card</li>
+            </ol>
+        </section>
+
+
+    </div>
 
 </body>
 </html>
