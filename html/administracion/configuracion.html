@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6fa">
-  <title>Tablero | Administración personal</title>
+  <title>Tablero | Configuración</title>
   <link rel="stylesheet" href="./css/tablero.css">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("administrador.proyectos.theme")==="dark"?"dark":"light"}catch{}</script>
 </head>
@@ -87,7 +87,17 @@
       <article class="widget focus-widget configuration-widget" id="configuracion" data-search="configuración copias respaldo seguridad descargar restaurar">
           <div class="widget-head"><span class="widget-icon">⚙</span><div><p class="widget-kicker">PREFERENCIAS Y DATOS</p><h2>Configuración</h2></div></div>
           <p class="widget-description">Descarga una copia de seguridad o restaura una copia guardada anteriormente.</p>
-          <div class="config-actions"><button class="secondary-button" id="backupButton" type="button">Descargar copia</button><button class="secondary-button" id="restoreButton" type="button">Restaurar copia</button><input id="backupFileInput" type="file" accept=".json,application/json" hidden></div>
+          <div class="config-actions"><button class="secondary-button" id="backupButton" type="button">Descargar copia</button>
+            <button class="secondary-button" id="restoreButton" type="button">Restaurar copia</button>
+            <input id="backupFileInput" type="file" accept=".json,application/json" hidden></div>
+          <p class="config-status" id="backupStatus" role="status" aria-live="polite"></p>
+      </article>
+      
+      <article class="widget focus-widget configuration-widget" id="configuracion" data-search="configuración copias respaldo seguridad descargar restaurar">
+          <div class="widget-head"><span class="widget-icon">⚙</span><div><p class="widget-kicker">PREFERENCIAS Y DATOS</p><h2>Extensiones del exploraror</h2></div></div>
+          <p class="widget-description">Descarga y gestiona las extensiones del explorador.</p>
+          <div class="config-actions"><button class="secondary-button" id="backupButton" type="button">Local Explorer - Open Local File Links</button>
+          <input id="backupFileInput" type="file" accept=".json,application/json" hidden></div>
           <p class="config-status" id="backupStatus" role="status" aria-live="polite"></p>
       </article>
     

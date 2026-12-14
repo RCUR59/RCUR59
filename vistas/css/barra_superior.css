@@ -1,0 +1,105 @@
+/* ==========================================================
+   barra-superior.css
+   Barra superior común a todas las plataformas:
+   logo/botón de inicio + botón de modo claro/oscuro.
+
+   Es independiente: no depende de ningún otro CSS.
+   El lugar donde se coloca la barra en la página (grid)
+   se define en plataforma-frontal.css.
+
+   Colores personalizables por plataforma (opcional):
+     --topbar-color, --topbar-hover, --topbar-focus
+   ========================================================== */
+
+/* ---------- Barra ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 0 1rem;
+}
+
+.topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Logo / botón de inicio ---------- */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--topbar-color, #1e293b);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color .2s ease;
+}
+
+.brand:hover {
+    color: var(--topbar-hover, #2563eb);
+}
+
+.brand svg {
+    display: block;
+}
+
+/* ---------- Botón de modo claro / oscuro ---------- */
+/* Se reinician los valores del estilo global de "button" para
+   que este botón se vea igual en cualquier plataforma. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--topbar-color, #1e293b);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(100, 116, 139, .14);
+    color: var(--topbar-hover, #2563eb);
+}
+
+.theme-icon {
+    line-height: 1;
+}
+
+/* Muestra solo el icono del modo al que se va a cambiar:
+   luna en modo claro, sol en modo oscuro. */
+.theme-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-sun {
+    display: inline;
+}
+
+html[data-theme="dark"] .theme-moon {
+    display: none;
+}
+
+/* ---------- Foco con teclado ---------- */
+.brand:focus-visible,
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--topbar-focus, #93c5fd);
+    outline-offset: 3px;
+}
+
+/* ---------- Modo oscuro ---------- */
+html[data-theme="dark"] .topbar {
+    --topbar-color: #e2e8f0;
+    --topbar-hover: #c2ccff;
+    --topbar-focus: #6579e5;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(226, 232, 240, .12);
+}

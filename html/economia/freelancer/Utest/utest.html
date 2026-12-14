@@ -6,227 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f1f5f9">
     <title>U TEST</title>
+    
+    <!-- Establece el tema visual al cargar la página según la preferencia guardada en el navegador. -->
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
     
-    <!-- CSS and JS files for uTest project management -->
-    <link rel="stylesheet" href="css/utest-proyectos.css">
-    <link rel="stylesheet" href="css/tema-utest.css?v=theme-2">
-    <link rel="stylesheet" href="../../../../css/action-icons.css?v=icons-2">
-    <script src="../../../../js/action-icons.js?v=icons-1" defer></script>
-    <script src="js/tema-utest.js?v=theme-1" defer></script>
+    <!-- Carga la hoja de estilos principal de esta página, con las reglas visuales específicas de los proyectos de TELUS. -->
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/barra_superior.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas_proyectos.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/iconos.css?v=icons-2">
 
-    <style>
-        :root {
-            color-scheme: light;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #1e293b;
-            background: #f1f5f9;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            min-height: 100vh;
-            margin: 0;
-            padding: 32px 18px;
-            display: grid;
-            grid-template-columns: minmax(220px, 280px) minmax(0, 760px);
-            justify-content: center;
-            align-items: start;
-            gap: 24px;
-        }
-
-        .container {
-            width: min(100%, 760px);
-            margin: 0 auto;
-            padding: clamp(22px, 5vw, 38px);
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 8px 28px rgba(15, 23, 42, .08);
-        }
-
-        aside.container {
-            width: 100%;
-            padding: 22px;
-        }
-
-        aside h1 { margin-bottom: 8px; font-size: 1.2rem; }
-        aside .subtitle { margin: 0 0 18px; overflow-wrap: anywhere; }
-        aside ul { padding-left: 20px; }
-        aside > ul { padding-left: 0; list-style: none; }
-        aside li { margin: 8px 0; overflow-wrap: anywhere; }
-        aside a { color: #2563eb; }
-        main.container { width: 100%; margin: 0; }
-
-        h1 {
-            margin: 0;
-            color: #1e293b;
-            text-align: center;
-            font-size: clamp(1.7rem, 5vw, 2.2rem);
-        }
-
-        .subtitle {
-            margin: 9px 0 25px;
-            color: #64748b;
-            text-align: center;
-        }
-
-        .progress-card {
-            padding: 16px 18px;
-            margin-bottom: 26px;
-            background: #eff6ff;
-            border-radius: 12px;
-        }
-
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 10px;
-            color: #1d4ed8;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .progress-track {
-            height: 10px;
-            overflow: hidden;
-            background: #dbeafe;
-            border-radius: 999px;
-        }
-
-        .progress-bar {
-            width: 0;
-            height: 100%;
-            background: #2563eb;
-            border-radius: inherit;
-            transition: width .2s ease;
-        }
-
-        .sections {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .task-section {
-            min-width: 0;
-            padding: 17px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-        }
-
-        h2 {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 0 0 14px;
-            color: #475569;
-            font-size: 1rem;
-        }
-
-        .count {
-            min-width: 27px;
-            padding: 4px 8px;
-            color: #475569;
-            background: #e2e8f0;
-            border-radius: 999px;
-            text-align: center;
-            font-size: .8rem;
-        }
-
-        .task-list { min-height: 45px; }
-
-        .task {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 14px;
-            margin-bottom: 10px;
-            color: #334155;
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: .95rem;
-            font-weight: 700;
-            line-height: 1.45;
-            transition: background .2s ease, border-color .2s ease;
-        }
-
-        .utg-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
-        .utg-heading h2 { margin:0; }
-        .utg-heading .utp-primary { width:auto; margin:0; padding:8px 11px; }
-        .task:last-child { margin-bottom: 0; }
-        .utg-task-label { min-width:0; flex:1; overflow-wrap:anywhere; }
-        .utg-actions { display:flex; align-items:center; gap:4px; margin-left:auto; }
-        .utg-actions .icon-action { width:36px; height:36px; min-width:36px; flex-basis:36px; }
-        .task[draggable="true"] { cursor:grab; }
-        .task.utg-dragging { opacity:.45; }
-        .utg-actions .icon-action { background:transparent; border:0; color:#75829a; }
-        .utg-actions .icon-action:hover { background:transparent; color:#435bd4; }
-        html[data-theme="dark"] .utg-actions .icon-action { background:transparent; border:0; color:#a0abc0; }
-        html[data-theme="dark"] .utg-actions .icon-action:hover { background:transparent; color:#c2ccff; }
-        @media (max-width:600px) { .utg-actions { gap:2px; } .utg-actions .icon-action { width:32px;height:32px;min-width:32px;flex-basis:32px; } .task { gap:8px; padding:11px; } }
-        .task:hover { border-color: #93c5fd; }
-
-        .task input {
-            flex: 0 0 auto;
-            width: 20px;
-            height: 20px;
-            margin: 0;
-            accent-color: #16a34a;
-            cursor: pointer;
-        }
-
-        .completed .task {
-            color: #166534;
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-        }
-
-        .empty-message {
-            margin: 10px 0 2px;
-            color: #94a3b8;
-            text-align: center;
-            font-size: .9rem;
-        }
-
-        button {
-            display: block;
-            width: 100%;
-            padding: 13px 18px;
-            margin-top: 25px;
-            color: #fff;
-            background: #2563eb;
-            border: 0;
-            border-radius: 9px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background .2s ease;
-        }
-
-        button:hover { background: #1d4ed8; }
-        button:focus-visible, input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-
-        @media (max-width: 600px) {
-            body { grid-template-columns: 1fr; padding: 18px 12px; }
-            .sections { grid-template-columns: 1fr; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { transition-duration: .01ms !important; }
-        }
-    </style>
+    <!-- Carga el JavaScript compartido de los iconos; defer retrasa su ejecución hasta que el HTML se haya procesado. -->
+    <script src="/ADMINISTRADOR/controlador/js/iconos.js?v=icons-1" defer></script>
+    <!-- Carga el JavaScript que gestiona el tema de esta página; defer permite procesar primero el documento HTML. -->
+    <script src="/ADMINISTRADOR/controlador/js/temas.js?v=theme-1" defer></script>
     
 </head>
 
 <body>
     
+    <header class="topbar">
+        <div class="topbar-start">
+            <a class="brand" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html" aria-label="Inicio" title="Inicio">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+                <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
+                <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
     <aside class="container">
-        <div class="utest-theme-row"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"><span class="theme-icon theme-sun" aria-hidden="true">☀</span><span class="theme-icon theme-moon" aria-hidden="true">☾</span></button></div>
         <h1>TESTER ID</h1>
         <p class="subtitle">1707646</p>
         <h1>SISTEMAS OPERATIVOS</h1>
@@ -375,7 +188,7 @@
     
     <script src="js/utest-tareas-generales.js?v=general-tasks-db-1" defer></script>
 
-  <script src="/ADMINISTRADOR/js/paneles-comunes.js?v=2" defer></script>
+
 </body>
 
 </html>
