@@ -3,508 +3,323 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1f5f9">
+    <title>CARIBE DISC GOLF</title>
+    
+    <!-- Establece el tema visual al cargar la página según la preferencia guardada en el navegador. -->
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+    
+    <!-- Carga la hoja de estilos principal de esta página, con las reglas visuales específicas de los proyectos de TELUS. -->
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/barra_superior.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas_proyectos.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/iconos.css?v=icons-2">
 
-    <title>Caribe Disc Golf</title>
+    <!-- Carga el JavaScript compartido de los iconos; defer retrasa su ejecución hasta que el HTML se haya procesado. -->
+    <script src="/ADMINISTRADOR/controlador/js/iconos.js?v=icons-1" defer></script>
+    <!-- Carga el JavaScript que gestiona el tema de esta página; defer permite procesar primero el documento HTML. -->
+    <script src="/ADMINISTRADOR/controlador/js/temas.js?v=theme-1" defer></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-            display: grid;
-            grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
-            align-items: start;
-            gap: 20px;
-        }
-
-        .container {
-            max-width: 500px;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        h1 {
-            text-align: center;
-            color: #1e293b;
-        }
-
-        h2 {
-            color: #475569;
-            font-size: 18px;
-            margin-top: 30px;
-        }
-
-        .task {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            margin-bottom: 10px;
-            background: #f8fafc;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #334155;
-        }
-
-        .task input {
-            width: 20px;
-            height: 20px;
-            margin-right: 15px;
-            cursor: pointer;
-        }
-
-        .task:has(input:checked) {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .progress {
-            text-align: center;
-            margin-top: 25px;
-            font-weight: bold;
-            color: #2563eb;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .folder-link {
-            margin: 12px 0;
-            padding: 14px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-        }
-
-        .folder-container {
-            grid-column: 1;
-            grid-row: 1 / span 4;
-            position: sticky;
-            top: 20px;
-        }
-
-        body > .container:not(.folder-container) {
-            grid-column: 2;
-        }
-
-        .folder-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .folder-name {
-            min-width: 0;
-            overflow-wrap: anywhere;
-            color: #2563eb;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .folder-name:hover {
-            text-decoration: underline;
-        }
-
-        .folder-link label {
-            display: block;
-            margin: 8px 0 4px;
-            color: #475569;
-            font-size: 13px;
-        }
-
-        .folder-editor input,
-        .folder-form input {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 9px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-
-        .folder-actions {
-            display: flex;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .folder-actions button {
-            width: 36px;
-            height: 36px;
-            padding: 0;
-            margin: 0;
-            font-size: 18px;
-        }
-
-        .folder-actions .delete-button {
-            background: #dc2626;
-        }
-
-        .folder-editor[hidden] {
-            display: none;
-        }
-
-        @media (max-width: 760px) {
-            body {
-                grid-template-columns: minmax(0, 1fr);
-                padding: 16px;
-            }
-
-            .folder-container,
-            body > .container:not(.folder-container) {
-                grid-column: 1;
-                grid-row: auto;
-            }
-
-            .folder-container {
-                position: static;
-            }
-        }
-
-        .folder-form button {
-            margin-top: 10px;
-        }
-
-        .folder-note {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .client-project {
-            grid-column: 1 / -1;
-            max-width: none;
-            width: 100%;
-            padding: 24px;
-            border: 1px solid #dfe5e9;
-            border-radius: 16px;
-        }
-        body > .container.client-project { grid-column: 1 / -1; }
-
-        .client-project h1 { text-align: left; margin: 0; font-size: 24px; }
-        .project-kicker { margin: 0 0 7px; color: #718178; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
-        .project-subtitle { margin: 8px 0 18px; color: #687581; }
-        .project-status { display: inline-flex; padding: 6px 10px; border-radius: 99px; background: #edf2ed; color: #607363; font-size: 12px; font-weight: 700; }
-        .project-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
-        .project-fact { padding: 13px; border: 1px solid #e8ece9; border-radius: 10px; background: #fafbfa; }
-        .project-fact span { display: block; margin-bottom: 5px; color: #818c91; font-size: 11px; }
-        .project-fact strong, .project-fact a { color: #364452; font-size: 13px; overflow-wrap: anywhere; }
-        .project-summary { padding: 15px; border-left: 3px solid #a7b5aa; border-radius: 0 9px 9px 0; background: #f7f9f7; color: #4f5c62; line-height: 1.6; }
-        .project-next-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
-        .project-next-steps .task { margin: 0; padding: 11px 12px; background: #f8faf9; border: 1px solid #edf0ee; font-size: 13px; }
-        .project-email { margin-top: 18px; padding: 15px; border: 1px solid #e5e9e6; border-radius: 11px; background: #fff; }
-        .project-email summary { color: #455467; font-weight: 700; cursor: pointer; }
-        .email-draft { max-width: 780px; margin: 14px 0 0; color: #4b5865; line-height: 1.65; white-space: pre-line; }
-        .copy-draft { width: auto; margin-top: 12px; padding: 9px 13px; background: #657a6b; font-size: 13px; }
-        .copy-draft:hover { background: #53685a; }
-        html[data-theme="dark"] .client-project { background: #1a2230; border-color: #303b4d; color: #e5eaf4; }
-        html[data-theme="dark"] .project-subtitle, html[data-theme="dark"] .email-draft { color: #bec8d2; }
-        html[data-theme="dark"] .project-status { background: #26352f; color: #bdd0c3; }
-        html[data-theme="dark"] .project-fact, html[data-theme="dark"] .project-email { background: #202a39; border-color: #303b4d; }
-        html[data-theme="dark"] .project-fact span { color: #9daabb; }
-        html[data-theme="dark"] .project-fact strong, html[data-theme="dark"] .project-fact a, html[data-theme="dark"] .project-email summary { color: #d6deeb; }
-        html[data-theme="dark"] .project-summary { background: #202a39; color: #cbd5dc; border-color: #718878; }
-        html[data-theme="dark"] .project-next-steps .task { background: #202a39; border-color: #303b4d; color: #d6deeb; }
-
-        @media (max-width: 760px) {
-            .client-project { grid-column: 1; padding: 20px; }
-            .project-facts { grid-template-columns: 1fr; }
-            .project-next-steps { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 
 <body>
-
-    <div class="container">
-
-        <h1>My Daily Routine</h1>
-
-        <h2>Morning Routine</h2>
-
-        <div class="task">
-            <input type="checkbox" onchange="updateProgress()">
-            FABRICAR LA PRIMERA CANASTA 
+    
+    <header class="topbar">
+        <div class="topbar-start">
+            <a class="brand" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html" aria-label="Inicio" title="Inicio">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+            </a>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+                <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
+                <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+            </button>
         </div>
-                <div class="task">
-            <input type="checkbox" onchange="updateProgress()">
-            EVERT SEGUIMIENTO
-        </div>
-        <div class="task">
-            <input type="checkbox" onchange="updateProgress()">
-            AREA POR DONDE ESTA CORK
-        </div>
-        <div class="task">
-            <input type="checkbox" onchange="updateProgress()">
-            SUPLIDOR SERIO → Alrededor del parque central / Herreria Reinoso / Talleres de herreria santos ( TAHESA)
-        </div>
-        <div class="task">
-            <input type="checkbox" onchange="updateProgress()">
-            CUENTA DE BANCO 
+    </header>
+
+    <aside class="container">
+        <div class="aside-section">
+            <h2>Tester ID</h2>
+            <div class="aside-data"><strong>1707646</strong></div>
         </div>
 
-    </div>
-
-    <div class="container folder-container">
-        <h1>Carpetas del proyecto</h1>
-        <p class="folder-note">Edita el nombre o la ruta y pulsa Guardar. Usa rutas de Windows, por ejemplo: C:\\Users\\TuUsuario\\Carpeta. Los cambios se guardan en este navegador.</p>
-        <div id="folderLinks"></div>
-        <h2>Agregar carpeta</h2>
-        <form class="folder-form" id="folderForm">
-            <label for="newFolderName">Nombre</label>
-            <input id="newFolderName" required placeholder="Ej. Documentos">
-            <label for="newFolderPath">Ruta de Windows</label>
-            <input id="newFolderPath" required placeholder="C:\\Users\\TuUsuario\\Carpeta">
-            <button type="submit">Agregar carpeta</button>
-        </form>
-    </div>
-
-    <div class="container">
-        <h1>CARIBE DISC GOLF</h1>
-
-        <h2>Tareas</h2>
-
-        <div class="task"><input type="checkbox"> PDGa Live - Dannyrodriguez004@gmail.com - Burlgoat2792$</div>
-        <div class="task"><input type="checkbox"> caribe disc golf — cotizar los tres tipo de canastas</div>
-        <div class="task"><input type="checkbox"> cosntruirle al gobierno</div>
-        <div class="task"><input type="checkbox"> traer influencers</div>
-        <div class="task"><input type="checkbox"> tirar un disco el el pico duarte</div>
-        <div class="task"><input type="checkbox"> ecuelas</div>
-        <div class="task"><input type="checkbox"> torneo</div>
-        <div class="task"><input type="checkbox"> diseño -</div>
-
-        <div class="task"><input type="checkbox"> Ultimate fribie</div>
-    </div>
-
-    <div class="container">
-        <h1>Plan de negocio</h1>
-
-        <h2>Carpeta y puntos clave</h2>
-
-        <div class="task"><input type="checkbox"> PUNTO DE VENTA DISCOS</div>
-        <div class="task"><input type="checkbox"> MSI Cyborg Laptop para Juegos</div>
-        <div class="task"><input type="checkbox"> https://www.dynamicdiscs.com/products/veteran-disc-golf-basket</div>
-        <div class="task"><input type="checkbox"> Caribe 2792</div>
-
-        <h2>Áreas de negocios</h2>
-
-        <div class="task"><input type="checkbox"> Organización de torneos y eventos de disc golf.</div>
-        <div class="task"><input type="checkbox"> Diseño, construcción y mantenimiento de campos.</div>
-        <div class="task"><input type="checkbox"> Venta de discos, canastas y accesorios deportivos.</div>
-        <div class="task"><input type="checkbox"> Formación de jugadores y entrenadores.</div>
-        <div class="task"><input type="checkbox"> Clínicas y programas de iniciación.</div>
-        <div class="task"><input type="checkbox"> Gestión de clubes y ligas.</div>
-        <div class="task"><input type="checkbox"> Promoción del disc golf en escuelas, universidades, empresas y comunidades.</div>
-        <div class="task"><input type="checkbox"> Turismo deportivo y experiencias de disc golf.</div>
-        <div class="task"><input type="checkbox"> Patrocinios y representación de marcas deportivas.</div>
-
-        <div class="task"><input type="checkbox"> VIAJES TURISTICOS</div>
-        <div class="task"><input type="checkbox"> construirle al gobierno</div>
-        <div class="task"><input type="checkbox"> fabrica de canastas</div>
-        <div class="task"><input type="checkbox"> traer influencers</div>
-        <div class="task"><input type="checkbox"> torneo</div>
-        <div class="task"><input type="checkbox"> diseño</div>
-        <div class="task"><input type="checkbox"> cotizar canasta</div>
-        <div class="task"><input type="checkbox"> CASA DISC DE 5 A 10 PRODUCTOS</div>
-        <div class="task"><input type="checkbox"> vender otras cosas en la tienda</div>
-        <div class="task"><input type="checkbox"> simulador</div>
-
-        <h2>Ultimate</h2>
-
-        <div class="task"><input type="checkbox"> https://www.diariolibre.com/deportes/mas-deportes/2025/12/09/dominicanos-se-destacan-en-el-panamericano-de-ultimate-2025/3372675</div>
-        <div class="task"><input type="checkbox"> https://colimdo.org/pagina/ultimate/</div>
-        <div class="task"><input type="checkbox"> https://www.instagram.com/dominicanaultimate/</div>
-
-        <h2>Ideas</h2>
-
-    </div>
-
-    <section class="container client-project" aria-labelledby="huppmannProjectTitle">
-        <p class="project-kicker">NUEVA OPORTUNIDAD · CARIBE DISC GOLF</p>
-        <h1 id="huppmannProjectTitle">Cancha de disc golf para Mike y Linda Huppmann</h1>
-        <p class="project-subtitle">Oportunidad independiente para evaluar la construcción de una cancha en su propiedad.</p>
-        <span class="project-status">Por contactar</span>
-
-        <div class="project-facts">
-            <div class="project-fact"><span>Contacto</span><strong>Mike y Linda Huppmann</strong></div>
-            <div class="project-fact"><span>Zona indicada</span><strong>Montañas de Sosúa / Cabarete, República Dominicana</strong></div>
-            <div class="project-fact"><span>Referencia</span><strong>Jon Flowers · Paul McBeth Foundation</strong></div>
-            <div class="project-fact"><span>Correo</span><a href="mailto:Lwbro@bellsouth.net">Lwbro@bellsouth.net</a></div>
-            <div class="project-fact"><span>Teléfono</span><a href="tel:+18299096279">+1 829-909-6279</a></div>
-            <div class="project-fact"><span>Propiedad</span><strong>Dos granjas y Monkey Jungle / Zipline Adventure</strong></div>
+        <div class="aside-section">
+            <h2>Sistemas operativos</h2>
+            <div class="aside-data">Windows 11</div>
+            <div class="aside-data">Ubuntu 24.04.3 LTS</div>
+            <div class="aside-data">iOS 26.5</div>
+            <div class="aside-data">Android 13</div>
         </div>
 
-        <div class="project-summary"><strong>Solicitud:</strong> conversar sobre la posibilidad de construir una cancha de disc golf en la propiedad. Jon Flowers los refirió a Caribe Disc Golf porque la fundación no regresará a esta zona por ahora. También compartieron su labor con clínicas médicas y dentales, escuelas y orfanatos locales.</div>
-
-        <h2>Próximos pasos</h2>
-        <div class="project-next-steps" id="huppmannProjectTasks">
-            <label class="task"><input type="checkbox" data-huppmann-task="reply">Preparar y enviar respuesta inicial</label>
-            <label class="task"><input type="checkbox" data-huppmann-task="location">Solicitar ubicación exacta y extensión disponible</label>
-            <label class="task"><input type="checkbox" data-huppmann-task="visit">Conversar sobre una visita al terreno</label>
-            <label class="task"><input type="checkbox" data-huppmann-task="proposal">Evaluar alcance y preparar propuesta</label>
+        <div class="aside-section">
+            <h2>E-mails</h2>
+            <div class="aside-data">rcur59@gmail.com</div>
         </div>
 
-        <details class="project-email">
-            <summary>Borrador de respuesta en inglés</summary>
-            <p class="email-draft" id="huppmannReply">Dear Mike and Linda,
+        <div class="aside-section">
+            <h2>Teléfonos</h2>
+            <div class="aside-data">809-982-3715</div>
+        </div>
 
-Thank you for reaching out and for sharing the wonderful work you do with your farms, Monkey Jungle and Zipline Adventure, and the local schools, orphanages, and medical and dental clinics. I also appreciate Jon Flowers referring you to me.
+        <ul> ... tu lista de TOOLS y REFERIDOS igual ... </ul>
+    </aside>
 
-Caribe Disc Golf is now formally established and will be offering disc golf course construction services in the Dominican Republic. I would be glad to discuss the possibility of helping you develop a course on your property.
+    <main class="container">
+        <h1>Caribe Disc Golf</h1>
+        <p>Bienvenido a la sección de Caribe Disc Golf. Aquí puedes gestionar tus tareas, proyectos y carpetas relacionadas con el disc golf en la República Dominicana.</p>
+        
+        <div class="sections">
+            <!-- TAREAS CICLICAS -->
+            <section class="task-section" aria-labelledby="pendingHeading">
 
-Could you tell me a little more about the locations of the farms, the kind of course you have in mind, and your hoped-for timeline? With that information, we can discuss the next steps and whether a site visit would be helpful.
+                <div class="utg-heading">
+                    <h2 id="pendingHeading">Tareas Cíclicas <span class="count" id="pendingCount">9</span></h2>
+                    <button class="utp-primary" id="utgAdd" type="button" data-icon-action="plus">Agregar tarea</button>
+                </div>
 
-Thank you again for considering Caribe Disc Golf. I look forward to speaking with you.
+                <div class="task-list" id="pendingTasks">
+                    
+                    <label class="task"><input type="checkbox"><span>JOY</span></label>
 
-God bless,
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" target="_blank" rel="noopener noreferrer">E-mails</a></span>
+                    </label>
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="C:\Users\rcur\Desktop\Proyectos\DISC GOLF\Caribe Disc Golf\Administracion" target="_blank" rel="noopener noreferrer">CARPETA COMPARTIDA</a></span>
+                    </label>
+                    <label class="task">
+                        <input type="checkbox">
+                        <span><a href="C:\Users\rcur\Desktop\Proyectos\DISC GOLF\Caribe Disc Golf\Administracion\Bancos" target="_blank" rel="noopener noreferrer">CUENTA DE BANCO</a></span>
+                    </label>
+                </div>
+            
+            </section>
+        </div>
 
-Robert Ureña
-Caribe Disc Golf</p>
-            <button type="button" class="copy-draft" id="copyHuppmannReply">Copiar borrador</button>
-        </details>
+        <div class="container">
+
+            <h1>Suplidores de canastas</h1>
+
+            <h2>Morning Routine</h2>
+
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                EVERT SEGUIMIENTO
+            </div>
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                AREA POR DONDE ESTA CORK
+            </div>
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                SUPLIDOR SERIO → Alrededor del parque central / Herreria Reinoso / Talleres de herreria santos ( TAHESA)
+            </div>
+
+        </div>
+
+        <div class="container">
+            <h1>CARIBE DISC GOLF</h1>
+
+            <h2>Tareas</h2>
+
+            <div class="task"><input type="checkbox"> PDGa Live - Dannyrodriguez004@gmail.com - Burlgoat2792$</div>
+            <div class="task"><input type="checkbox"> caribe disc golf — cotizar los tres tipo de canastas</div>
+            <div class="task"><input type="checkbox"> cosntruirle al gobierno</div>
+            <div class="task"><input type="checkbox"> traer influencers</div>
+            <div class="task"><input type="checkbox"> tirar un disco el el pico duarte</div>
+            <div class="task"><input type="checkbox"> ecuelas</div>
+            <div class="task"><input type="checkbox"> torneo</div>
+            <div class="task"><input type="checkbox"> diseño -</div>
+
+            <div class="task"><input type="checkbox"> Ultimate fribie</div>
+        </div>
+
+        <div class="container">
+            <h1>Plan de negocio</h1>
+
+            <h2>Carpeta y puntos clave</h2>
+
+            <div class="task"><input type="checkbox"> PUNTO DE VENTA DISCOS</div>
+            <div class="task"><input type="checkbox"> MSI Cyborg Laptop para Juegos</div>
+            <div class="task"><input type="checkbox"> https://www.dynamicdiscs.com/products/veteran-disc-golf-basket</div>
+            <div class="task"><input type="checkbox"> Caribe 2792</div>
+
+            <h2>Áreas de negocios</h2>
+
+            <div class="task"><input type="checkbox"> Organización de torneos y eventos de disc golf.</div>
+            <div class="task"><input type="checkbox"> Diseño, construcción y mantenimiento de campos.</div>
+            <div class="task"><input type="checkbox"> Venta de discos, canastas y accesorios deportivos.</div>
+            <div class="task"><input type="checkbox"> Formación de jugadores y entrenadores.</div>
+            <div class="task"><input type="checkbox"> Clínicas y programas de iniciación.</div>
+            <div class="task"><input type="checkbox"> Gestión de clubes y ligas.</div>
+            <div class="task"><input type="checkbox"> Promoción del disc golf en escuelas, universidades, empresas y comunidades.</div>
+            <div class="task"><input type="checkbox"> Turismo deportivo y experiencias de disc golf.</div>
+            <div class="task"><input type="checkbox"> Patrocinios y representación de marcas deportivas.</div>
+
+            <div class="task"><input type="checkbox"> VIAJES TURISTICOS</div>
+            <div class="task"><input type="checkbox"> construirle al gobierno</div>
+            <div class="task"><input type="checkbox"> fabrica de canastas</div>
+            <div class="task"><input type="checkbox"> traer influencers</div>
+            <div class="task"><input type="checkbox"> torneo</div>
+            <div class="task"><input type="checkbox"> diseño</div>
+            <div class="task"><input type="checkbox"> cotizar canasta</div>
+            <div class="task"><input type="checkbox"> CASA DISC DE 5 A 10 PRODUCTOS</div>
+            <div class="task"><input type="checkbox"> vender otras cosas en la tienda</div>
+            <div class="task"><input type="checkbox"> simulador</div>
+
+            <h2>Ultimate</h2>
+
+            <div class="task"><input type="checkbox"> https://www.diariolibre.com/deportes/mas-deportes/2025/12/09/dominicanos-se-destacan-en-el-panamericano-de-ultimate-2025/3372675</div>
+            <div class="task"><input type="checkbox"> https://colimdo.org/pagina/ultimate/</div>
+            <div class="task"><input type="checkbox"> https://www.instagram.com/dominicanaultimate/</div>
+
+            <h2>Ideas</h2>
+
+        </div>
+
+        <section class="container client-project" aria-labelledby="huppmannProjectTitle">
+            <p class="project-kicker">NUEVA OPORTUNIDAD · CARIBE DISC GOLF</p>
+            <h1 id="huppmannProjectTitle">Cancha de disc golf para Mike y Linda Huppmann</h1>
+            <p class="project-subtitle">Oportunidad independiente para evaluar la construcción de una cancha en su propiedad.</p>
+            <span class="project-status">Por contactar</span>
+
+            <div class="project-facts">
+                <div class="project-fact"><span>Contacto</span><strong>Mike y Linda Huppmann</strong></div>
+                <div class="project-fact"><span>Zona indicada</span><strong>Montañas de Sosúa / Cabarete, República Dominicana</strong></div>
+                <div class="project-fact"><span>Referencia</span><strong>Jon Flowers · Paul McBeth Foundation</strong></div>
+                <div class="project-fact"><span>Correo</span><a href="mailto:Lwbro@bellsouth.net">Lwbro@bellsouth.net</a></div>
+                <div class="project-fact"><span>Teléfono</span><a href="tel:+18299096279">+1 829-909-6279</a></div>
+                <div class="project-fact"><span>Propiedad</span><strong>Dos granjas y Monkey Jungle / Zipline Adventure</strong></div>
+            </div>
+
+            <h2>Próximos pasos</h2>
+            <div class="project-next-steps" id="huppmannProjectTasks">
+                <label class="task"><input type="checkbox" data-huppmann-task="visit">Visitar la propiedad</label>
+                <label class="task"><input type="checkbox" data-huppmann-task="reply">Preparar y enviar respuesta inicial</label>
+                <label class="task"><input type="checkbox" data-huppmann-task="location">Solicitar ubicación exacta y extensión disponible</label>
+                <label class="task"><input type="checkbox" data-huppmann-task="visit">Conversar sobre una visita al terreno</label>
+                <label class="task"><input type="checkbox" data-huppmann-task="proposal">Evaluar alcance y preparar propuesta</label>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Contenedor donde deben aparecer los proyectos de Caribe Disc Golf. -->
+    <section class="utp-panel" id="misProyectosUtest" aria-labelledby="utpTitle">
+
+        <div class="utp-heading">
+            <div>
+                <h2 id="utpTitle">Mis proyectos de Caribe Disc Golf</h2>
+            </div>
+
+            <button class="utp-primary"
+                    id="utpNewProject"
+                    data-icon-action="plus"
+                    type="button">
+                Crear proyecto
+            </button>
+        </div>
+        <div class="utp-project-grid" id="utpProjectList"></div>
     </section>
 
-    <script>
-        const defaultFolders = [
-            { name: "Caribe Disc Golf", path: "C:\\Users\\rcur\\Desktop\\Proyectos\\DISC GOLF\\Caribe Disc Golf" },
-            { name: "Administración - Documentos", path: "C:\\Users\\rcur\\Desktop\\Proyectos\\DISC GOLF\\Caribe Disc Golf\\Administracion\\Documentos" },
-            { name: "Administración - Contabilidad", path: "C:\\Users\\rcur\\Desktop\\Proyectos\\DISC GOLF\\Caribe Disc Golf\\Administracion\\CONTABILIDAD" }
-        ];
-        const storageKey = "caribeDiscGolfFolders";
-        let folders;
-        try {
-            folders = JSON.parse(localStorage.getItem(storageKey)) || defaultFolders;
-        } catch {
-            folders = defaultFolders;
-        }
+        <!-- Sección de tareas generales y proyectos de CaribeDiscGolf, con formularios para agregar nuevas tareas y proyectos. -->
+        <dialog class="utp-dialog" id="utgDialog">
+            <form id="utgForm">
+                <div class="utp-dialog-heading">
+                    <div>
+                        <p class="utp-kicker">TAREAS GENERALES</p>
+                        <h2 id="utgDialogTitle">Nueva tarea general</h2>
+                    </div>
+                    <button class="utp-close" type="button" data-utg-close aria-label="Cerrar">×</button>
+                </div>
 
-        function folderUrl(path) {
-            return "file:///" + path.replace(/\\/g, "/").replace(/^\/+/, "").split(" ").map(encodeURIComponent).join(" ");
-        }
+                <input id="utgId" type="hidden">
 
-        function saveFolders() {
-            localStorage.setItem(storageKey, JSON.stringify(folders));
-        }
+                <div class="utp-form-grid">
+                    <label class="utp-wide">
+                        <span>Nombre o detalle de la tarea *</span>
+                        <textarea id="utgText" required rows="3" maxlength="2000"></textarea>
+                    </label>
 
-        function renderFolders() {
-            const list = document.getElementById("folderLinks");
-            list.replaceChildren();
-            folders.forEach((folder, index) => {
-                const card = document.createElement("div");
-                card.className = "folder-link";
-                const item = document.createElement("div");
-                item.className = "folder-item";
-                const link = document.createElement("a");
-                link.className = "folder-name";
-                link.textContent = folder.name || "Carpeta sin nombre";
-                link.href = folderUrl(folder.path);
-                link.target = "_blank";
-                link.rel = "noopener";
-                const nameLabel = document.createElement("label");
-                nameLabel.textContent = "Nombre";
-                const nameInput = document.createElement("input");
-                nameInput.value = folder.name;
-                const pathLabel = document.createElement("label");
-                pathLabel.textContent = "Ruta de Windows";
-                const pathInput = document.createElement("input");
-                pathInput.value = folder.path;
-                pathInput.spellcheck = false;
-                const editor = document.createElement("div");
-                editor.className = "folder-editor";
-                editor.hidden = true;
-                editor.append(nameLabel, nameInput, pathLabel, pathInput);
-                const actions = document.createElement("div");
-                actions.className = "folder-actions";
-                const edit = document.createElement("button");
-                edit.type = "button";
-                edit.textContent = "✎";
-                edit.title = "Editar link";
-                edit.setAttribute("aria-label", "Editar link");
-                edit.addEventListener("click", () => {
-                    editor.hidden = !editor.hidden;
-                    if (!editor.hidden) nameInput.focus();
-                });
-                const save = document.createElement("button");
-                save.type = "button";
-                save.textContent = "💾";
-                save.title = "Guardar cambios";
-                save.setAttribute("aria-label", "Guardar cambios");
-                save.addEventListener("click", () => {
-                    folders[index] = { name: nameInput.value.trim(), path: pathInput.value.trim() };
-                    saveFolders();
-                    renderFolders();
-                });
-                const remove = document.createElement("button");
-                remove.type = "button";
-                remove.className = "delete-button";
-                remove.textContent = "🗑";
-                remove.title = "Borrar link";
-                remove.setAttribute("aria-label", "Borrar link");
-                remove.addEventListener("click", () => {
-                    folders.splice(index, 1);
-                    saveFolders();
-                    renderFolders();
-                });
-                actions.append(edit, save, remove);
-                item.append(link, actions);
-                card.append(item, editor);
-                list.append(card);
-            });
-        }
+                    <label class="utp-wide">
+                        <span>Enlace (opcional)</span>
+                        <input id="utgUrl" type="url" placeholder="https://">
+                    </label>
+                </div>
 
-        document.getElementById("folderForm").addEventListener("submit", event => {
-            event.preventDefault();
-            folders.push({
-                name: document.getElementById("newFolderName").value.trim(),
-                path: document.getElementById("newFolderPath").value.trim()
-            });
-            saveFolders();
-            renderFolders();
-            event.target.reset();
-        });
+                <div class="utp-dialog-actions">
+                    <button class="utp-secondary" type="button" data-utg-close>Cancelar</button>
+                    <button class="utp-primary" id="utgSubmit" type="submit">Agregar tarea</button>
+                </div>
+            </form>
+        </dialog>
 
-        renderFolders();
+        <dialog class="utp-dialog" id="utpProjectDialog">
+            <form id="utpProjectForm">
+                <div class="utp-dialog-heading">
+                    <div>
+                        <p class="utp-kicker">NUEVA FICHA</p>
+                        <h2>Crear proyecto de CaribeDiscGolf</h2>
+                    </div>
+                    <button class="utp-close" type="button" data-utp-close aria-label="Cerrar">×</button>
+                </div>
 
-        const opportunityTaskKey = "caribeDiscGolfHuppmannTasks";
-        let opportunityTaskState = {};
-        try { opportunityTaskState = JSON.parse(localStorage.getItem(opportunityTaskKey)) || {}; } catch {}
-        document.querySelectorAll("[data-huppmann-task]").forEach(task => {
-            task.checked = Boolean(opportunityTaskState[task.dataset.huppmannTask]);
-            task.addEventListener("change", () => {
-                opportunityTaskState[task.dataset.huppmannTask] = task.checked;
-                localStorage.setItem(opportunityTaskKey, JSON.stringify(opportunityTaskState));
-            });
-        });
-        document.getElementById("copyHuppmannReply").addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(document.getElementById("huppmannReply").innerText);
-                alert("Borrador copiado.");
-            } catch {
-                alert("No se pudo copiar automáticamente. Selecciona el texto del borrador y cópialo.");
-            }
-        });
-    </script>
+                <div class="utp-form-grid">
+                    <label>
+                        <span>Nombre del proyecto *</span>
+                        <input id="utpName" required maxlength="120" placeholder="Nombre que lo identifique">
+                    </label>
 
+                    <label>
+                        <span>Ciclo / prueba</span>
+                        <input id="utpCycle" maxlength="180">
+                    </label>
+
+                    <label>
+                        <span>URL del proyecto</span>
+                        <input id="utpUrl" type="url" placeholder="https://">
+                    </label>
+
+                    <label>
+                        <span>Dispositivo</span>
+                        <input id="utpDevice" maxlength="120">
+                    </label>
+
+                    <label>
+                        <span>Idioma / región</span>
+                        <input id="utpLocale" maxlength="100">
+                    </label>
+
+                    <label>
+                        <span>Fecha límite</span>
+                        <input id="utpDeadline" type="date">
+                    </label>
+
+                    <label class="utp-wide">
+                        <span>Notas e instrucciones</span>
+                        <textarea id="utpNotes" rows="3" maxlength="2500"></textarea>
+                    </label>
+                </div>
+
+                <div class="utp-dialog-actions">
+                    <button class="utp-secondary" type="button" data-utp-close>Cancelar</button>
+                    <button class="utp-primary" type="submit">Crear ficha</button>
+                </div>
+            </form>
+        </dialog>
+
+    <!-- Carga de forma diferida el archivo JavaScript que gestiona los proyectos. -->
+    <!-- <script src="/ADMINISTRADOR/controlador/js/plataformas_proyectos.js?v=project-card-link-1" defer></script>
+    
+    <script src="/ADMINISTRADOR/controlador/js/tareas_tareas_generales.js?v=general-tasks-db-1" defer></script>  -->
+    
 </body>
+
 </html>

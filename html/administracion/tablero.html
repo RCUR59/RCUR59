@@ -1,121 +1,134 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6fa">
   <title>Tablero | Administración personal</title>
-  <link rel="stylesheet" href="./css/tablero.css">
+
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("administrador.proyectos.theme")==="dark"?"dark":"light"}catch{}</script>
+
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/tablero.css?v=base-1">
+  
+  <!-- cargar la barra superior y los estilos de las plataformas y proyectos -->
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/barra_superior.css?v=1">
+  <script src="/ADMINISTRADOR/controlador/js/barra_superior.js?v=1" defer></script>
+  
 </head>
 
 <body>
-<div class="shell" id="dashboardShell">
-  <header class="global-bar">
-    <div class="bar-start">
-      <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer o expandir menú">☰</button>
-      <a class="brand" href="#inicio" aria-label="Administración personal, inicio"><span class="brand-mark">A</span><span class="brand-name">Administración personal</span></a>
-    </div>
-    
-    <div class="bar-tools" aria-label="Herramientas globales">
-      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema"><span aria-hidden="true" class="theme-sun">☀</span><span aria-hidden="true" class="theme-moon">☾</span></button>
-    </div>
-  
-  </header>
- 
- 
-  <div class="layout">
-
-    <!-- Barra lateral con accesos a las secciones principales del espacio de trabajo. -->
-    <aside class="sidebar" aria-label="Navegación principal">
-      <div class="nav-caption">ESPACIO DE TRABAJO</div>
-        <nav class="side-nav">
-          <a class="nav-item active" href="#inicio" aria-current="page" title="Inicio"><span class="nav-icon">⌂</span><span class="nav-text">Inicio</span></a>
-          <a class="nav-item" href="#administracion" title="Administración"><span class="nav-icon">▦</span><span class="nav-text">Administración</span></a>
-          <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/economia/economia.html" title="Economía"><span class="nav-icon">◫</span><span class="nav-text">Economía</span></a>
-          <a class="nav-item" href="http://localhost/ADMINISTRADOR/modulos/proyectos/proyectos.html" title="Proyectos"><span class="nav-icon">◇</span><span class="nav-text">Proyectos</span></a>
-          <a class="nav-item" href="#salud" title="Salud"><span class="nav-icon">♡</span><span class="nav-text">Salud</span></a>
-          <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/administracion/vivienda.html" title="Vivienda"><span class="nav-icon">🏠</span><span class="nav-text">Vivienda</span></a>
-          <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/administracion/configuracion.html" title="Configuración"><span class="nav-icon">⚙</span><span class="nav-text">Configuración</span></a>
-        </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span><span class="nav-text">Módulos de tu administrador</span></div>
-    </aside>
-    
-    <main class="main-content" id="inicio">
+  <!-- Revisar este div, el que cierra esta muy lejos. /-->
+  <div class="shell" id="dashboardShell">
+    <!-- Borrar este bloque cuando funcione el boton de claro y oscuro con el metodo general -->
+    <!-- <header class="global-bar">
+      <div class="bar-start">
+        <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer o expandir menú">☰</button>
+        <a class="brand" href="#inicio" aria-label="Administración personal, inicio"><span class="brand-mark">A</span><span class="brand-name">Administración personal</span></a>
+      </div>
       
-      <section class="welcome">
-        <div>
-          <p class="eyebrow">PÁGINA PRINCIPAL</p><h1>Tu espacio de trabajo</h1>
-          <p class="welcome-copy">Accede a tus módulos y continúa con tus actividades desde un mismo lugar.</p>
+      <div class="bar-tools" aria-label="Herramientas globales">
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+          <span aria-hidden="true" class="theme-sun">☀</span>
+          <span aria-hidden="true" class="theme-moon">☾</span>
+        </button>
+      </div>
+    </header> -->
+ 
+    <div class="layout">
+
+      <!-- Barra lateral con accesos a las secciones principales del espacio de trabajo. -->
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="nav-caption">ESPACIO DE TRABAJO</div>
+          <nav class="side-nav">
+            <a class="nav-item active" href="#inicio" aria-current="page" title="Inicio"><span class="nav-icon">⌂</span><span class="nav-text">Inicio</span></a>
+            <a class="nav-item" href="#administracion" title="Administración"><span class="nav-icon">▦</span><span class="nav-text">Administración</span></a>
+            <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/economia/economia.html" title="Economía"><span class="nav-icon">◫</span><span class="nav-text">Economía</span></a>
+            <a class="nav-item" href="http://localhost/ADMINISTRADOR/modulos/proyectos/proyectos.html" title="Proyectos"><span class="nav-icon">◇</span><span class="nav-text">Proyectos</span></a>
+            <a class="nav-item" href="#salud" title="Salud"><span class="nav-icon">♡</span><span class="nav-text">Salud</span></a>
+            <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/administracion/viviendas/viviendas.html" title="Vivienda"><span class="nav-icon">🏠</span><span class="nav-text">Vivienda</span></a>
+            <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/administracion/equipos/equipos.html" title="Equipos"><span class="nav-icon">🛸</span><span class="nav-text">Equipos</span></a>
+            <a class="nav-item" href="http://localhost/ADMINISTRADOR/html/administracion/configuracion.html" title="Configuración"><span class="nav-icon">⚙</span><span class="nav-text">Configuración</span></a>
+          </nav>
+        <div class="sidebar-bottom"><span class="status-dot"></span><span class="nav-text">Módulos de tu administrador</span></div>
+      </aside>
+      
+      <main class="main-content" id="inicio">
         
-        
-        </div>
-      </section>
-
-      <section class="widget-grid" aria-label="Paneles del tablero">
-
-        <article class="widget module-widget" id="administracion" data-search="administración tareas tareas generales administrativa productiva diligencias disfrute proyectos administrativos uasd universidad principios">
-          <div class="widget-head"><span class="widget-icon">▦</span><div><p class="widget-kicker">ORGANIZACIÓN</p><h2>Administración</h2></div><a class="widget-open" href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html" aria-label="Abrir Tareas">↗</a></div>
-          <p class="widget-description">Planificación, universidad y organización personal.</p>
-          <div class="link-list">
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html">Tareas <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/administracion_proyectos.html">Proyectos administrativos <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/universidad/uasd.html">UASD <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/principios.html">Principios <span>→</span></a>
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">PÁGINA PRINCIPAL</p><h1>Tu espacio de trabajo</h1>
+            <p class="welcome-copy">Accede a tus módulos y continúa con tus actividades desde un mismo lugar.</p>
+          
+          
           </div>
-        </article>
+        </section>
 
-        <article class="widget module-widget" id="economia" data-search="economía ingresos gastos costos pagos inversiones">
-          <div class="widget-head"><span class="widget-icon">◫</span><div><p class="widget-kicker">FINANZAS</p><h2>Economía</h2></div><a class="widget-open" href="http://localhost/ADMINISTRADOR/html/economia/economia.html" aria-label="Abrir Economía">↗</a></div>
-          <p class="widget-description">Revisa y administra tus movimientos económicos.</p>
-          <div class="link-list">
-            <a href="http://localhost/ADMINISTRADOR/html/economia/economia.html">Resumen de economía <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/ingresos.html">Ingresos <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/gastos.html">Gastos <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/pagos.html">Pagos <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/inversionesurenarecio/iur.html">Inversiones Ureña <span>→</span></a>
-          </div>
-        </article>
+        <section class="widget-grid" aria-label="Paneles del tablero">
 
-        <article class="widget module-widget" id="freelancer" data-search="freelancer utest proyectos pruebas testing">
-          <div class="widget-head"><span class="widget-icon">◇</span><div><p class="widget-kicker">TRABAJO INDEPENDIENTE</p><h2>Freelancer</h2></div>
-          <a class="widget-open" href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html" aria-label="Abrir uTest">↗</a></div>
-          <p class="widget-description">Acceso a tus plataformas y proyectos de trabajo.</p>
-          <div class="link-list">
-            <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html">uTest <span>→</span></a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html#misProyectosUtest">Proyectos de uTest <span>→</span></a>
-          </div>
-        </article>
+          <article class="widget module-widget" id="administracion" data-search="administración tareas tareas generales administrativa productiva diligencias disfrute proyectos administrativos uasd universidad principios">
+            <div class="widget-head"><span class="widget-icon">▦</span><div><p class="widget-kicker">ORGANIZACIÓN</p><h2>Administración</h2></div><a class="widget-open" href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html" aria-label="Abrir Tareas">↗</a></div>
+            <p class="widget-description">Planificación, universidad y organización personal.</p>
+            <div class="link-list">
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html">Tareas <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/administracion_proyectos.html">Proyectos administrativos <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/universidad/uasd.html">UASD <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/principios.html">Principios <span>→</span></a>
+            </div>
+          </article>
 
-        <article class="widget module-widget" id="salud" data-search="salud médico personal">
-          <div class="widget-head"><span class="widget-icon">♡</span><div><p class="widget-kicker">BIENESTAR</p><h2>Salud</h2></div>
-          <a class="widget-open" href="http://localhost/ADMINISTRADOR/html/administracion/salud.html" aria-label="Abrir Salud">↗</a></div>
-          <p class="widget-description">Consulta tu información y seguimiento personal.</p>
-          <div class="link-list"><a href="http://localhost/ADMINISTRADOR/html/administracion/salud.html">Abrir Salud <span>→</span></a></div>
-        </article>
+          <article class="widget module-widget" id="economia" data-search="economía ingresos gastos costos pagos inversiones">
+            <div class="widget-head"><span class="widget-icon">◫</span><div><p class="widget-kicker">FINANZAS</p><h2>Economía</h2></div><a class="widget-open" href="http://localhost/ADMINISTRADOR/html/economia/economia.html" aria-label="Abrir Economía">↗</a></div>
+            <p class="widget-description">Revisa y administra tus movimientos económicos.</p>
+            <div class="link-list">
+              <a href="http://localhost/ADMINISTRADOR/html/economia/economia.html">Resumen de economía <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/ingresos.html">Ingresos <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/gastos.html">Gastos <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/pagos.html">Pagos <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/inversionesurenarecio/iur.html">Inversiones Ureña <span>→</span></a>
+            </div>
+          </article>
 
-        <article class="widget focus-widget" data-search="tareas principales pendientes actividades destacadas">
-          <div class="widget-head"><span class="widget-icon">✓</span><div><p class="widget-kicker">VISTA GENERAL</p><h2>Tareas principales</h2></div></div>
-          <p class="widget-description">Espacio preparado para mostrar tareas destacadas de tus módulos como widgets, sin duplicar su administración.</p>
-          <a class="text-link" href="http://localhost/ADMINISTRADOR/html/administracion/dia_administrativo.html">Abrir Día administrativo <span>→</span></a>
-        </article>
-        <article class="widget focus-widget quick-widget" data-search="accesos rápidos">
-          <div class="widget-head"><span class="widget-icon">↗</span><div><p class="widget-kicker">ATAJOS</p><h2>Acceso rápido</h2></div></div>
-          <div class="quick-links">
-            <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html">Proyectos uTest</a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/ingresos.html">Ingresos</a>
-            <a href="http://localhost/ADMINISTRADOR/html/economia/pagos.html">Pagos</a>
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html">Tareas</a>
-            <a href="http://localhost/ADMINISTRADOR/html/administracion/dia_administrativo.html">Rutinas del día</a>
-          </div>
-        </article>
-      </section>
+          <article class="widget module-widget" id="freelancer" data-search="freelancer utest proyectos pruebas testing">
+            <div class="widget-head"><span class="widget-icon">◇</span><div><p class="widget-kicker">TRABAJO INDEPENDIENTE</p><h2>Freelancer</h2></div>
+            <a class="widget-open" href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html" aria-label="Abrir uTest">↗</a></div>
+            <p class="widget-description">Acceso a tus plataformas y proyectos de trabajo.</p>
+            <div class="link-list">
+              <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html">uTest <span>→</span></a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html#misProyectosUtest">Proyectos de uTest <span>→</span></a>
+            </div>
+          </article>
 
-      <p class="no-results" id="noResults" hidden>No se encontraron módulos con ese nombre.</p>
-      <footer class="page-footer"><span>Administración personal</span><a href="#inicio">Volver al inicio ↑</a></footer>
-    </main>
+          <article class="widget module-widget" id="salud" data-search="salud médico personal">
+            <div class="widget-head"><span class="widget-icon">♡</span><div><p class="widget-kicker">BIENESTAR</p><h2>Salud</h2></div>
+            <a class="widget-open" href="http://localhost/ADMINISTRADOR/html/administracion/salud.html" aria-label="Abrir Salud">↗</a></div>
+            <p class="widget-description">Consulta tu información y seguimiento personal.</p>
+            <div class="link-list"><a href="http://localhost/ADMINISTRADOR/html/administracion/salud.html">Abrir Salud <span>→</span></a></div>
+          </article>
+
+          <article class="widget focus-widget" data-search="tareas principales pendientes actividades destacadas">
+            <div class="widget-head"><span class="widget-icon">✓</span><div><p class="widget-kicker">VISTA GENERAL</p><h2>Tareas principales</h2></div></div>
+            <p class="widget-description">Espacio preparado para mostrar tareas destacadas de tus módulos como widgets, sin duplicar su administración.</p>
+            <a class="text-link" href="http://localhost/ADMINISTRADOR/html/administracion/dia_administrativo.html">Abrir Día administrativo <span>→</span></a>
+          </article>
+          <article class="widget focus-widget quick-widget" data-search="accesos rápidos">
+            <div class="widget-head"><span class="widget-icon">↗</span><div><p class="widget-kicker">ATAJOS</p><h2>Acceso rápido</h2></div></div>
+            <div class="quick-links">
+              <a href="http://localhost/ADMINISTRADOR/html/economia/freelancer/Utest/utest.html">Proyectos uTest</a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/ingresos.html">Ingresos</a>
+              <a href="http://localhost/ADMINISTRADOR/html/economia/pagos.html">Pagos</a>
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/tareas.html">Tareas</a>
+              <a href="http://localhost/ADMINISTRADOR/html/administracion/dia_administrativo.html">Rutinas del día</a>
+            </div>
+          </article>
+        </section>
+
+        <p class="no-results" id="noResults" hidden>No se encontraron módulos con ese nombre.</p>
+        <footer class="page-footer"><span>Administración personal</span><a href="#inicio">Volver al inicio ↑</a></footer>
+      </main>
+    </div>
+
   </div>
-</div>
 
 <script src="./js/tablero.js" defer></script>
 <script src="./js/configuracion.js?v=1" defer></script>

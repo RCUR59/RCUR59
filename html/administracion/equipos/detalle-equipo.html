@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dron - Ficha y Datos | Administrador</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('administrador.proyectos.theme') === 'dark' ? 'dark' : 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/equipos.css?v=1">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="icon-btn" href="equipos.html">← Volver a Equipos</a>
+    </div>
+    <button class="icon-btn" id="themeToggle" type="button">☀ / ☾ Tema</button>
+  </header>
+
+  <main class="wrapper">
+    <section class="header-card">
+      <div>
+        <h1>Dron Principal</h1>
+        <p class="subtitle">Centro de información técnica, especificaciones y notas recolectadas en campo</p>
+      </div>
+      <button class="btn-primary" id="openModalBtn" type="button">+ Agregar dato o nota</button>
+    </section>
+
+    <div class="detail-layout">
+      <!-- COLUMNA IZQUIERDA: FICHA TÉCNICA -->
+      <aside class="panel">
+        <div class="drone-preview">
+          <span style="font-size: 2.5rem;">🛸</span>
+          <span>DRON ACTIVO</span>
+        </div>
+
+        <h2>
+          <span>Ficha Técnica</span>
+          <button class="icon-btn" id="editSpecsBtn" type="button" style="padding: 5px 10px; font-size: 0.8rem;">Editar</button>
+        </h2>
+
+        <ul class="spec-list" id="specsList">
+          <!-- Se rellena con JavaScript -->
+        </ul>
+      </aside>
+
+      <!-- COLUMNA DERECHA: DATOS TRAÍDOS DE LA CALLE / REGISTROS -->
+      <section class="panel">
+        <h2>
+          <span>Datos y Registros de Campo</span>
+          <span id="recordsCount" style="font-size: 0.85rem; color: var(--text-muted);">0 registros</span>
+        </h2>
+
+        <div class="data-grid" id="recordsGrid">
+          <!-- Aquí aparecen las tarjetas que agregues -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL PARA AGREGAR CUALQUIER DATO NUEVO -->
+  <dialog id="addDataDialog">
+    <form id="addDataForm">
+      <h2 style="margin-top: 0;">Agregar información del Dron</h2>
+
+      <div class="form-group">
+        <label for="dataCategory">Categoría</label>
+        <select id="dataCategory" required>
+          <option value="Dato de Calle / Campo">Dato de Calle / Campo</option>
+          <option value="Vuelo / Ubicación">Vuelo / Ubicación</option>
+          <option value="Batería / Mantenimiento">Batería / Mantenimiento</option>
+          <option value="Especificación / Serie">Especificación / Serie</option>
+          <option value="Otro Dato">Otro Dato</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dataTitle">Título o concepto *</label>
+        <input type="text" id="dataTitle" placeholder="Ej. Vuelo en Parque Central / Batería #2" required>
+      </div>
+
+      <div class="form-group">
+        <label for="dataContent">Detalle / Información recolectada *</label>
+        <textarea id="dataContent" rows="4" placeholder="Escribe aquí cualquier dato que trajiste de la calle, coordenadas, códigos, observaciones..." required></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="closeModalBtn">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar dato</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL PARA EDITAR FICHA TÉCNICA BASE -->
+  <dialog id="specsDialog">
+    <form id="specsForm">
+      <h2 style="margin-top: 0;">Editar Ficha Técnica</h2>
+      <div class="form-group">
+        <label>Marca y Modelo</label>
+        <input type="text" id="specModelo" placeholder="Ej. DJI Mini 4 Pro">
+      </div>
+      <div class="form-group">
+        <label>Número de Serie (S/N)</label>
+        <input type="text" id="specSerie" placeholder="Ej. 1581F6Z...">
+      </div>
+      <div class="form-group">
+        <label>Control Remoto</label>
+        <input type="text" id="specControl" placeholder="Ej. DJI RC 2">
+      </div>
+      <div class="form-group">
+        <label>Baterías disponibles</label>
+        <input type="text" id="specBaterias" placeholder="Ej. 3 baterías Fly More">
+      </div>
+      <div class="form-group">
+        <label>Almacenamiento / SD</label>
+        <input type="text" id="specSd" placeholder="Ej. MicroSD 256GB V30">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="closeSpecsBtn">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar ficha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Cambio de tema sincronizado con tu sistema
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = current;
+      localStorage.setItem('administrador.proyectos.theme', current);
+    });
+
+    // 1. GESTIÓN DE FICHA TÉCNICA BASE
+    const DEFAULT_SPECS = {
+      modelo: 'Por definir (clic en Editar)',
+      serie: 'N/A',
+      control: 'N/A',
+      baterias: 'N/A',
+      sd: 'N/A'
+    };
+
+    function getSpecs() {
+      return JSON.parse(localStorage.getItem('equipo.dron.specs')) || DEFAULT_SPECS;
+    }
+
+    function renderSpecs() {
+      const s = getSpecs();
+      document.getElementById('specsList').innerHTML = `
+        <li><span class="spec-label">Modelo</span><span class="spec-value">${s.modelo}</span></li>
+        <li><span class="spec-label">Serie (S/N)</span><span class="spec-value">${s.serie}</span></li>
+        <li><span class="spec-label">Control</span><span class="spec-value">${s.control}</span></li>
+        <li><span class="spec-label">Baterías</span><span class="spec-value">${s.baterias}</span></li>
+        <li><span class="spec-label">Memoria SD</span><span class="spec-value">${s.sd}</span></li>
+      `;
+    }
+
+    const specsDialog = document.getElementById('specsDialog');
+    document.getElementById('editSpecsBtn').addEventListener('click', () => {
+      const s = getSpecs();
+      document.getElementById('specModelo').value = s.modelo;
+      document.getElementById('specSerie').value = s.serie;
+      document.getElementById('specControl').value = s.control;
+      document.getElementById('specBaterias').value = s.baterias;
+      document.getElementById('specSd').value = s.sd;
+      specsDialog.showModal();
+    });
+
+    document.getElementById('closeSpecsBtn').addEventListener('click', () => specsDialog.close());
+
+    document.getElementById('specsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        modelo: document.getElementById('specModelo').value || 'N/A',
+        serie: document.getElementById('specSerie').value || 'N/A',
+        control: document.getElementById('specControl').value || 'N/A',
+        baterias: document.getElementById('specBaterias').value || 'N/A',
+        sd: document.getElementById('specSd').value || 'N/A'
+      };
+      localStorage.setItem('equipo.dron.specs', JSON.stringify(updated));
+      renderSpecs();
+      specsDialog.close();
+    });
+
+    // 2. GESTIÓN DE DATOS DINÁMICOS DE CALLE / CAMPO
+    function getRecords() {
+      return JSON.parse(localStorage.getItem('equipo.dron.records')) || [];
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem('equipo.dron.records', JSON.stringify(records));
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      const grid = document.getElementById('recordsGrid');
+      document.getElementById('recordsCount').textContent = `${records.length} registro(s)`;
+
+      if (records.length === 0) {
+        grid.innerHTML = `<p class="subtitle" style="grid-column: 1 / -1; text-align: center; padding: 30px 0;">
+          Aún no has agregado datos. Haz clic en <strong>"+ Agregar dato o nota"</strong> para guardar información de la calle.
+        </p>`;
+        return;
+      }
+
+      grid.innerHTML = records.map((item, index) => `
+        <article class="data-box">
+          <div class="data-box-header">
+            <span class="data-tag">${item.category}</span>
+            <button class="delete-btn" onclick="deleteRecord(${index})" title="Eliminar">✕</button>
+          </div>
+          <h3 class="data-title">${item.title}</h3>
+          <p class="data-content">${item.content}</p>
+          <span class="data-date">Guardado: ${item.date}</span>
+        </article>
+      `).join('');
+    }
+
+    window.deleteRecord = function(index) {
+      const records = getRecords();
+      records.splice(index, 1);
+      saveRecords(records);
+      renderRecords();
+    };
+
+    const dialog = document.getElementById('addDataDialog');
+    document.getElementById('openModalBtn').addEventListener('click', () => dialog.showModal());
+    document.getElementById('closeModalBtn').addEventListener('click', () => dialog.close());
+
+    document.getElementById('addDataForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const records = getRecords();
+      const now = new Date().toLocaleDateString('es-DO', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      records.unshift({
+        category: document.getElementById('dataCategory').value,
+        title: document.getElementById('dataTitle').value.trim(),
+        content: document.getElementById('dataContent').value.trim(),
+        date: now
+      });
+
+      saveRecords(records);
+      renderRecords();
+      e.target.reset();
+      dialog.close();
+    });
+
+    // Inicializar
+    renderSpecs();
+    renderRecords();
+  </script>
+</body>
+</html>

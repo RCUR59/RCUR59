@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Equipos | Administrador</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('administrador.proyectos.theme') === 'dark' ? 'dark' : 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/equipos.css?v=1">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="icon-btn" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html">
+        ← Inicio
+      </a>
+    </div>
+    <button class="icon-btn" id="themeToggle" type="button">☀ / ☾ Tema</button>
+  </header>
+
+  <main class="wrapper">
+    <section class="header-card">
+      <div>
+        <h1>Mis Equipos</h1>
+        <p class="subtitle">Selecciona un equipo para ver su ficha técnica, registros y datos de campo</p>
+      </div>
+    </section>
+
+    <section class="equipment-grid">
+      <!-- CASILLA DEL DRON -->
+      <a href="detalle-equipo.html?equipo=dron" class="equipment-card">
+        <div>
+          <div class="card-top">
+            <div class="device-icon">🛸</div>
+            <span class="status-badge">Operativo</span>
+          </div>
+          <h2>Dron</h2>
+          <p class="equipment-model">Ficha completa, baterías, series y bitácora de calle</p>
+        </div>
+        <div class="card-footer">
+          <span>Abrir ficha del equipo</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- EJEMPLO DE OTRO EQUIPO (OPCIONAL) -->
+      <a href="#" class="equipment-card">
+        <div>
+          <div class="card-top">
+            <div class="device-icon">📷</div>
+            <span class="status-badge">Operativo</span>
+          </div>
+          <h2>Cámara / Grabación</h2>
+          <p class="equipment-model">Equipo secundario para captura en campo</p>
+        </div>
+        <div class="card-footer">
+          <span>Próximamente</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = current;
+      localStorage.setItem('administrador.proyectos.theme', current);
+    });
+  </script>
+</body>
+</html>

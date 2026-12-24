@@ -1,18 +1,45 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>Salud | Administración personal</title>
-  <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b40;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#7a869b;--line:#e7eaf1;--blue:#4b61ce}*{box-sizing:border-box}body{margin:0;min-width:320px}.topbar{height:68px;position:sticky;top:0;z-index:2;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1100px)/2))}.brand{display:flex;align-items:center;gap:10px;color:#202b40;text-decoration:none;font-weight:750}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--blue);color:white;font-size:17px}.nav{display:flex;gap:7px}.nav a{padding:9px 12px;border-radius:8px;color:#66738a;text-decoration:none;font-size:13px;font-weight:600}.nav a:hover{background:#f1f3fa;color:#3445a0}.page{max-width:1100px;margin:auto;padding:38px 26px 50px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:24px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.13em;color:#8190ac;margin:0 0 8px}.hero h1{font-size:30px;letter-spacing:-.045em;margin:0;color:#1e2a40}.hero p:last-child{font-size:14px;color:var(--muted);margin:8px 0 0}.summary{display:flex;align-items:center;gap:12px;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:11px;color:#6f7c93;font-size:12px;white-space:nowrap}.summary strong{font-size:19px;color:#34415a}.summary span{color:#a8b0bf}.section-heading{margin:29px 0 12px}.section-heading h2{font-size:15px;margin:0;color:#34415a}.section-heading p{font-size:11px;color:#8a95a8;margin:5px 0 0}.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.note-card{min-height:110px;display:flex;align-items:flex-start;gap:13px;padding:17px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 7px #29365205}.note-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#f1f3ff;color:#5a6fca;font-size:13px;font-weight:700}.note-card h3{font-size:14px;line-height:1.45;font-weight:650;color:#35425a;margin:4px 0 0;overflow-wrap:anywhere}.note-card:last-child{grid-column:1/-1}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:15px;border-top:1px solid var(--line);font-size:11px;color:#98a1b1}.footer a{color:#6675bd;text-decoration:none}.footer a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #6579e552;outline-offset:2px}
-    @media(max-width:620px){.topbar{height:auto;min-height:60px;padding:10px 14px;flex-wrap:wrap}.brand{font-size:13px}.brand-mark{width:30px;height:30px}.nav{order:3;width:100%;justify-content:center;border-top:1px solid var(--line);padding-top:7px}.nav a{padding:7px 10px;font-size:12px}.page{padding:25px 14px 35px}.hero{align-items:flex-start;flex-direction:column;gap:13px}.hero h1{font-size:26px}.summary{padding:10px 12px}.notes-grid{grid-template-columns:1fr}.note-card:last-child{grid-column:auto}.footer{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
-  </style>
+
+  <title>Salud</title>
+
+  <!--
+    Inicializa el tema visual antes de renderizar el resto del documento.
+    Lee la preferencia guardada en localStorage mediante la clave
+    'administrador.proyectos.theme': si su valor es 'dark', agrega
+    data-theme="dark" al elemento <html>; en cualquier otro caso utiliza
+    'light'. El bloque try/catch evita que un bloqueo de almacenamiento,
+    navegacion privada o navegador incompatible impida cargar la pagina.
+  -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  <script src="/ADMINISTRADOR/controlador/js/barra_superior.js?v=1" defer></script>
+
+
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/tareas_dias.css?v=base-1">
+  <link rel="stylesheet" href="../css/index-tasks.css?v=panel-db-1">
+  <link rel="stylesheet" href="css/tareas-tabs.css?v=tabs-1">
+
 </head>
+
 <body>
-  <header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Administración personal</span></a><nav class="nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../../modulos/proyectos/index.html">Proyectos</a></nav></header>
+  
+  <header class="topbar">
+    <div class="topbar-start">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+        <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+      </button>
+      
+      <a class="brand" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html" aria-label="Administración personal, inicio"><span>INICIO</span></a>
+    </div>
+  </header>
+  
+  
   <main class="page">
     <section class="hero"><div><p class="eyebrow">ORGANIZACIÓN PERSONAL</p><h1>Salud</h1><p>Tus apuntes y recordatorios de salud, organizados en una sola vista.</p></div><div class="summary"><strong>8</strong><span>·</span> apuntes guardados</div></section>
     <section aria-labelledby="notes-title"><div class="section-heading"><h2 id="notes-title">Mis apuntes</h2><p>El contenido se conserva tal como estaba escrito.</p></div>
@@ -66,7 +93,16 @@
     </article>
         <article class="note-card"><span class="note-mark" aria-hidden="true">02</span><h3>Urologo - ITE TEST</h3></article>
         <article class="note-card"><span class="note-mark" aria-hidden="true">05</span><h3>TEETH</h3></article>
-        <article class="note-card"><span class="note-mark" aria-hidden="true">06</span><h3>MELASMA</h3></article>
+        <article class="note-card">
+          <span class="note-mark" aria-hidden="true">06</span>
+          <h3>MELASMA</h3>
+          <ul>
+            <li><input type="checkbox" id="melasma-smoothie"> <label for="melasma-smoothie">SMOOTHIE</label></li>
+            <li><input type="checkbox" id="melasma-protector-solar"> <label for="melasma-protector-solar">PROTECTOR SOLAR  FPS 50+ (con color)</label></li>
+            <li><input type="checkbox" id="melasma-tratamiento"> <label for="melasma-tratamiento">TRATAMIENTO DEMARTOLOGICO</label></li>
+          </ul>
+        </article>
+
         <article class="note-card"><span class="note-mark" aria-hidden="true">08</span><h3>CARLOS → ENDO / INT / AMIGO DE ILDANESA / ENA ENDOCRINO</h3></article>
       </div>
     </section>

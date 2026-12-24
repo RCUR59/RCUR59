@@ -1,36 +1,58 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Suplidores</title>
   
+  <script>
+  try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}
+  </script>
+
+  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/tareas_dias.css?v=base-1">
+  <link rel="stylesheet" href="../css/index-tasks.css?v=panel-db-1">
+  <link rel="stylesheet" href="css/tareas-tabs.css?v=tabs-1">
+
+
+</head>  
   
+  <body>
   
-  <section id="transportacion">
-  <div class="section-title">
-    <div>
-      <h2>Transportación</h2>
-      <p>Opciones y contactos de transporte disponibles.</p>
+    <section id="transportacion">
+    
+    <div class="section-title">
+      <div>
+        <h2>Transportación</h2>
+        <p>Opciones y contactos de transporte disponibles.</p>
+      </div>
     </div>
-  </div>
 
-  <div class="routine-grid">
-    <article class="card">
-      <div class="card-heading">
-        <div>
-          <h3>Contactos</h3>
-          <p>Personas y servicios de transporte</p>
+    <div class="routine-grid">
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <h3>Contactos</h3>
+            <p>Personas y servicios de transporte</p>
+          </div>
+          <span class="card-icon">🚗</span>
         </div>
-        <span class="card-icon">🚗</span>
-      </div>
 
-      <div class="task-list">
-        <div class="task"><input type="checkbox" data-task="transport-alex"><span>Alex</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-sandy"><span>Sandy</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-euro-car"><span>Euro Car</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-jinna"><span>Jinna</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-danesa"><span>Danesa</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-evert"><span>Evert</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-weber"><span>Weber</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-eliseo"><span>Eliseo</span></div>
-        <div class="task"><input type="checkbox" data-task="transport-didi"><span>DiDi</span></div>
-      </div>
-    </article>
+        <div class="task-list">
+          <div class="task"><input type="checkbox" data-task="transport-alex"><span>Alex</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-sandy"><span>Sandy</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-euro-car"><span>Euro Car</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-jinna"><span>Jinna</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-danesa"><span>Danesa</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-evert"><span>Evert</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-weber"><span>Weber</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-eliseo"><span>Eliseo</span></div>
+          <div class="task"><input type="checkbox" data-task="transport-didi"><span>DiDi</span></div>
+        </div>
+      </article>
 
-  </div>
-</section>
+    </div>
+  </section>
+
+</body>

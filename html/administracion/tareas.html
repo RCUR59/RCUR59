@@ -16,186 +16,271 @@
     'light'. El bloque try/catch evita que un bloqueo de almacenamiento,
     navegacion privada o navegador incompatible impida cargar la pagina.
   -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+    <!-- Establece el tema visual al cargar la página según la preferencia guardada en el navegador. -->
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
   
-  <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/tareas_dias.css?v=base-1">
-  <link rel="stylesheet" href="../css/index-tasks.css?v=panel-db-1">
-  <link rel="stylesheet" href="css/tareas-tabs.css?v=tabs-1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/tareas_dias.css?v=base-1">
+    
+    <!-- Carga la hoja de estilos principal de esta página, con las reglas visuales específicas de los proyectos de TELUS. -->
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/barra_superior.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/plataformas_proyectos.css?v=1">
+    <link rel="stylesheet" href="/ADMINISTRADOR/vistas/css/iconos.css?v=icons-2">
+  
+  <!-- Ojo Organizar esto-->  
+  
+    <link rel="stylesheet" href="../css/index-tasks.css?v=panel-db-1">
+    <link rel="stylesheet" href="css/tareas-tabs.css?v=tabs-1">
+
+    <!-- Carga el JavaScript compartido de los iconos; defer retrasa su ejecución hasta que el HTML se haya procesado. -->
+    <script src="/ADMINISTRADOR/controlador/js/iconos.js?v=icons-1" defer></script>
+    <!-- Carga el JavaScript que gestiona el tema de esta página; defer permite procesar primero el documento HTML. -->
+    <script src="/ADMINISTRADOR/controlador/js/temas.js?v=theme-1" defer></script>
 
 </head>
 
 <body id="inicio">
   
-  <header class="topbar">
-    
-    <div class="topbar-start">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
-        <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
-      </button>
+    <header class="global-bar">
+      <div class="bar-start">
+        <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer o expandir menú">☰</button>
+        <a class="brand" href="#inicio" aria-label="Administración personal, inicio"><span class="brand-mark">A</span><span class="brand-name">Administración personal</span></a>
+      </div>
       
-      <a class="brand" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html" aria-label="Administración personal, inicio"><span>INICIO</span></a>
-    </div>
-    
-  </header>
+      <div class="bar-tools" aria-label="Herramientas globales">
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+          <span aria-hidden="true" class="theme-sun">☀</span>
+          <span aria-hidden="true" class="theme-moon">☾</span>
+        </button>
+      </div>
+    </header>
   
   <main class="page">
   
-  <nav class="task-page-tabs" role="tablist" aria-label="Páginas del área de tareas">
-    <button class="task-page-tab" id="tab-administrativa" type="button" role="tab" aria-controls="page-administrativa" aria-selected="true">Administrativa</button>
-    <button class="task-page-tab" id="tab-productiva" type="button" role="tab" aria-controls="page-productiva" aria-selected="false">Productiva</button>
-    <button class="task-page-tab" id="tab-diligencias" type="button" role="tab" aria-controls="page-diligencias" aria-selected="false">Diligencias</button>
-    <button class="task-page-tab" id="tab-educativa" type="button" role="tab" aria-controls="page-educativa" aria-selected="false">Educativa</button>
-    <button class="task-page-tab" id="tab-tiempo" type="button" role="tab" aria-controls="page-tiempo" aria-selected="false">Ganadoras de tiempo</button>
-    <button class="task-page-tab" id="tab-disfrute" type="button" role="tab" aria-controls="page-disfrute" aria-selected="false">Disfrute</button>
-  </nav>
+      <nav class="task-page-tabs" role="tablist" aria-label="Páginas del área de tareas">
+        <button class="task-page-tab" id="tab-productiva" type="button" role="tab" aria-controls="page-productiva" aria-selected="false">Productiva</button>
+        <button class="task-page-tab" id="tab-administrativa" type="button" role="tab" aria-controls="page-administrativa" aria-selected="true">Administrativa</button>
+        <button class="task-page-tab" id="tab-diligencias" type="button" role="tab" aria-controls="page-diligencias" aria-selected="false">Diligencias</button>
+        <button class="task-page-tab" id="tab-educativa" type="button" role="tab" aria-controls="page-educativa" aria-selected="false">Educativa</button>
+        <button class="task-page-tab" id="tab-tiempo" type="button" role="tab" aria-controls="page-tiempo" aria-selected="false">Ganadoras de tiempo</button>
+        <button class="task-page-tab" id="tab-disfrute" type="button" role="tab" aria-controls="page-disfrute" aria-selected="false">Disfrute</button>
+      </nav>
 
-  <div>
-    <button id="resetButton" class="button" type="button">Reiniciar checks</button>
-  </div>
-
-  <section class="task-category-page" id="page-administrativa" role="tabpanel" aria-labelledby="tab-administrativa">
-    <section class="hero">
       <div>
-        <p class="eyebrow">TU ESPACIO PERSONAL</p>
-        <h1>Panel de administración</h1>
-        <p>Organiza tus rutinas, mantén el enfoque y entra rápidamente a tus herramientas.</p>
-      </div>
-      <div class="date-chip" id="todayLabel"></div>
-    </section>
-
-    <section class="overview" aria-label="Resumen de hoy">
-      <article class="overview-card overview-main">
-        <div class="progress-ring" id="progressRing"><strong id="progressPercent">0%</strong></div>
-        <div><strong>Tu avance de hoy</strong><span id="progressText">0 de 0 tareas completadas</span></div>
-      </article>
-      <article class="overview-card"><span>Pendientes</span><strong id="pendingCount">0</strong></article>
-      <article class="overview-card"><span>Completadas</span><strong id="completedCount">0</strong></article>
-    </section>
-
-    <section id="rutinas">
-      <div class="section-title">
-        <div><h2>Rutinas y enfoque</h2><p>Marca cada actividad al completarla.</p></div>
+        <button id="resetButton" class="button" type="button">Reiniciar checks</button>
       </div>
 
-      <div class="routine-grid">
-        <article class="card">
-          <div class="card-heading"><div><h3>Despertar</h3><p>Comienza el día con intención</p></div><span class="card-icon">☀</span></div>
-          <div class="task-list">
-            <label class="task"><input type="checkbox" data-task="make-bed">Tender la cama</label>
-            <label class="task"><input type="checkbox" data-task="shower">Ducha</label>
-            <label class="task"><input type="checkbox" data-task="clothes">Vestirme</label>
-            <label class="task"><input type="checkbox" data-task="pray">Orar</label>
-            <label class="task"><input type="checkbox" data-task="water">Tomar agua</label>
+      <!-- AREAS DE PESTAÑAS DE TAREAS -->
+
+      <section class="task-category-page" id="page-productiva" role="tabpanel" aria-labelledby="tab-productiva" hidden>
+        
+        <div class="section-title">
+          <div>
+            <h2>Productiva</h2>
+            <p>Activaciones y revisiones para avanzar en tus tareas.</p>
           </div>
-        </article>
+        </div>
 
-        <article class="card">
-          <div class="card-heading"><div><h3>Preparar café</h3><p>Una pausa para empezar con calma</p></div><span class="card-icon">☕</span></div>
-          <div class="task-list">
-            <label class="task"><input type="checkbox" data-task="coffee">Preparar café</label>
+        <div class="routine-grid">
+          
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Prepaciones</h3>
+                <p>Tareas de preparación</p>
+              </div>
+              <span class="card-icon">📝</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Activaciones</h3>
+                <p>Tareas de activación</p>
+              </div>
+              <span class="card-icon">✦</span>
+            </div>
+
+            <!-- <div class="task-list">
+              <label class="task">
+                <input type="checkbox" data-task="productive-airtm">
+                AIR TM
+              </label>
+            </div> -->
+          </article>
+
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Ganadoras de tiempo</h3>
+                <p>Tareas que generan tiempo</p>
+              </div>
+              <span class="card-icon">⏱️</span>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Revisiones</h3>
+                <p>Revisiones de correo y calendario</p>
+              </div>
+              <span class="card-icon">✓</span>
+            </div>
+
+            <!-- <div class="task-list">
+              <label class="task">
+                <input type="checkbox" data-task="productive-review">
+                Correo y calendario
+              </label>
+            </div> -->
+          
+          </article>
+        
+        </div>
+      
+      </section>
+
+      <section class="task-category-page" id="page-administrativa" role="tabpanel" aria-labelledby="tab-administrativa">
+        
+        <section class="hero">
+          <!--Esta div hace que se carqguen on no las tareas desde la base de datos  -->
+          <div class="date-chip" id="todayLabel"></div>
+        </section>
+
+        <section id="rutinas">
+          <div class="section-title">
+            <div><h2>Rutinas y enfoque</h2><p>Marca cada actividad al completarla.</p></div>
           </div>
-        </article>
 
-        <article class="card">
-          <div class="card-heading"><div><h3>Durante el café</h3><p>Pequeños espacios para ti</p></div><span class="card-icon">◷</span></div>
-          <div class="task-list">
-            <label class="task"><input type="checkbox" data-task="view">Ver</label>
-            <label class="task"><input type="checkbox" data-task="music">Escuchar música</label>
-            <label class="task"><input type="checkbox" data-task="nails">Cuidado personal</label>
-            <label class="task"><input type="checkbox" data-task="death">Death</label>
-            <label class="task"><input type="checkbox" data-task="incoming-income">Revisar entrantes / ingresos</label>
+          <div class="routine-grid">
+          
+            <article class="card">
+              <div class="card-heading"><div><h3>Despertar</h3><p>Comienza el día con intención</p></div><span class="card-icon">☀</span></div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading"><div><h3>Preparar café</h3><p>Una pausa para empezar con calma</p></div><span class="card-icon">☕</span></div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading"><div><h3>Durante el café</h3><p>Pequeños espacios para ti</p></div><span class="card-icon">◷</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading"><div><h3>Inspiración</h3><p>Ideas que te ayudan a avanzar</p></div><span class="card-icon">✦</span></div>
+            </article>
+
+            <article class="card wide-card">
+              <div class="card-heading"><div><h3>Enfoque</h3><p>Revisa lo importante y protege tu tiempo</p></div><span class="card-icon">◎</span></div>
+            </article>
+
+            <!-- Continuar aqui para sesolver el tema de las tareas que se cargan desde la base de datos /-->  
+            <article class="card">
+              <div class="card-heading"><div><h3>Revisiones</h3><p>Servicios y seguimiento</p></div><span class="card-icon">↗</span></div>
+              <div class="task-list">
+                <div class="task"><input type="checkbox" data-task="airtm"><a href="https://app.airtm.com/login" target="_blank" rel="noopener noreferrer">AirTM</a></div>
+                <div class="task"><input type="checkbox" data-task="email"><a href="ms-outlook://">Correos</a></div>
+                <label class="task"><input type="checkbox" data-task="calendar">Calendario</label>
+                <div class="task"><input type="checkbox" data-task="investments"><a href="http://localhost/ADMINISTRADOR/html/economia/inversionesurenarecio/iur.html" target="_blank" rel="noopener noreferrer">Inversiones Ureña</a></div>
+                <div class="task"><input type="checkbox" data-task="real-estate"><a href="https://www.facebook.com/marketplace/inbox?targetTab=SELLER" target="_blank" rel="noopener noreferrer">Real Estate</a></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-heading"><div><h3>Mis áreas</h3><p>Enlaces a tus módulos de trabajo</p></div><span class="card-icon">▦</span></div>
+            </article>
+
           </div>
-        </article>
+        
+        </section>
 
-        <article class="card">
-          <div class="card-heading"><div><h3>Inspiración</h3><p>Ideas que te ayudan a avanzar</p></div><span class="card-icon">✦</span></div>
-          <div class="task-list">
-            <label class="task"><input type="checkbox" data-task="inspiration-music">Música</label>
-            <label class="task"><input type="checkbox" data-task="inspiration-object">Objeto</label>
-            <label class="task"><input type="checkbox" data-task="inspiration-woman">Mujer</label>
-            <label class="task"><input type="checkbox" data-task="inspiration-sport">Deporte</label>
-          </div>
-        </article>
 
-        <article class="card wide-card">
-          <div class="card-heading"><div><h3>Enfoque</h3><p>Revisa lo importante y protege tu tiempo</p></div><span class="card-icon">◎</span></div>
-          <div class="focus-grid">
-            <div class="task"><input type="checkbox" data-task="gain-time"><a href="#page-productiva">Ganar tiempo</a></div>
-            <div class="task"><input type="checkbox" data-task="principles"><a href="principios.html">Principios</a></div>
-          </div>
-        </article>
-      </div>
-    </section>
+        
 
-    <section id="accesos">
-      <div class="section-title">
-        <div><h2>Accesos rápidos</h2><p>Abre tus servicios y áreas de trabajo.</p></div>
-      </div>
-      <div class="routine-grid">
-        <article class="card">
-          <div class="card-heading"><div><h3>Revisiones</h3><p>Servicios y seguimiento</p></div><span class="card-icon">↗</span></div>
-          <div class="task-list">
-            <div class="task"><input type="checkbox" data-task="airtm"><a href="https://app.airtm.com/login" target="_blank" rel="noopener noreferrer">AirTM</a></div>
-            <div class="task"><input type="checkbox" data-task="email"><a href="ms-outlook://">Correos</a></div>
-            <label class="task"><input type="checkbox" data-task="calendar">Calendario</label>
-            <div class="task"><input type="checkbox" data-task="investments"><a href="http://localhost/ADMINISTRADOR/html/economia/inversionesurenarecio/iur.html" target="_blank" rel="noopener noreferrer">Inversiones Ureña</a></div>
-            <div class="task"><input type="checkbox" data-task="real-estate"><a href="https://www.facebook.com/marketplace/inbox?targetTab=SELLER" target="_blank" rel="noopener noreferrer">Real Estate</a></div>
-          </div>
-        </article>
+      <footer class="footer"><span>Administración personal · Espacio de organización diaria</span><a href="#inicio">Volver arriba ↑</a></footer>
+      </section>
 
-        <article class="card">
-          <div class="card-heading"><div><h3>Mis áreas</h3><p>Enlaces a tus módulos de trabajo</p></div><span class="card-icon">▦</span></div>
-          <div class="task-list">
-            <div class="task"><input type="checkbox" data-task="payments"><a href="http://localhost/ADMINISTRADOR/html/economia/pagos.html" target="_blank" rel="noopener noreferrer">Pagos fijos</a></div>
-            <div class="task"><input type="checkbox" data-task="health"><a href="http://localhost/ADMINISTRADOR/html/administracion/salud.html" target="_blank" rel="noopener noreferrer">Salud</a></div>
-            <div class="task"><input type="checkbox" data-task="economy"><a href="http://localhost/ADMINISTRADOR/html/economia/economia.html" target="_blank" rel="noopener noreferrer">Economía</a></div>
-            <div class="task"><input type="checkbox" data-task="university"><a href="http://localhost/ADMINISTRADOR/html/administracion/universidad/uasd.html" target="_blank" rel="noopener noreferrer">UASD</a></div>
-            <div class="task"><input type="checkbox" data-task="tasks"><a href="http://localhost/ADMINISTRADOR/html/administracion/administracion_proyectos.html" target="_blank" rel="noopener noreferrer">Proyectos administrativos</a></div>
-            <div class="task"><input type="checkbox" data-task="projects"><a href="../../modulos/proyectos/index.html">Proyectos</a></div>
-          </div>
-        </article>
-      </div>
-    </section>
+      <section class="task-category-page" id="page-diligencias" role="tabpanel" aria-labelledby="tab-diligencias" hidden>
+        
+      
+        <div class="routine-grid">
+          
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Activaciones</h3>
+                <p>Tareas de activación</p>
+              </div>
+              <span class="card-icon">✦</span>
+            </div>
+          </article>
 
-    <footer class="footer"><span>Administración personal · Espacio de organización diaria</span><a href="#inicio">Volver arriba ↑</a></footer>
-  </section>
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Revisiones</h3>
+                <p>Revisiones de correo y calendario</p>
+              </div>
+              <span class="card-icon">✓</span>
+            </div>
+          </article>
+        
+        </div>
+      
+      
+      
+      </section>
 
-  <section class="task-category-page" id="page-productiva" role="tabpanel" aria-labelledby="tab-productiva" hidden>
-    <div class="section-title"><div><h2>Productiva</h2><p>Activaciones y revisiones para avanzar en tus tareas.</p></div></div>
-    <div class="routine-grid">
-      <article class="card"><div class="card-heading"><div><h3>Activaciones</h3><p>Tareas de activación</p></div><span class="card-icon">✦</span></div><div class="task-list"><label class="task"><input type="checkbox" data-task="productive-airtm">AIR TM</label></div></article>
-      <article class="card"><div class="card-heading"><div><h3>Revisiones</h3><p>Revisiones de correo y calendario</p></div><span class="card-icon">✓</span></div><div class="task-list"><label class="task"><input type="checkbox" data-task="productive-review">Correo y calendario</label></div></article>
-    </div>
-  </section>
+      <section class="task-category-page" id="page-educativa" role="tabpanel" aria-labelledby="tab-educativa" hidden>
+      </section>
 
-  <section class="task-category-page future-category-page" id="page-diligencias" role="tabpanel" aria-labelledby="tab-diligencias" hidden>
-    <div class="future-category"><span aria-hidden="true">↗</span><h2>Diligencias</h2><p>Esta página está lista para organizar sus tareas.</p></div>
-  </section>
+      <section class="task-category-page" id="page-tiempo" role="tabpanel" aria-labelledby="tab-tiempo" hidden>
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h3>Cargas electrónicas</h3>
+                <p>Tareas de carga electrónica</p>
+              </div>
+              <span class="card-icon">✦</span>
+            </div>
 
-  <section class="task-category-page future-category-page" id="page-educativa" role="tabpanel" aria-labelledby="tab-educativa" hidden>
-    <div class="future-category"><span aria-hidden="true">▤</span><h2>Educativa</h2><p>Esta página está lista para organizar sus tareas.</p></div>
-  </section>
+            <div class="task-list">
+              <label class="task">
+            
+              </label>
+            </div>
+          </article>
+      </section>
 
-  <section class="task-category-page future-category-page" id="page-tiempo" role="tabpanel" aria-labelledby="tab-tiempo" hidden>
-    <div class="future-category"><span aria-hidden="true">◷</span><h2>Ganadoras de tiempo</h2><p>Esta página está lista para organizar sus tareas.</p></div>
-  </section>
+      <section class="task-category-page" id="page-disfrute" role="tabpanel" aria-labelledby="tab-disfrute" hidden>
 
-  <section class="task-category-page future-category-page" id="page-disfrute" role="tabpanel" aria-labelledby="tab-disfrute" hidden>
-    <div class="future-category"><span aria-hidden="true">☼</span><h2>Disfrute</h2><p>Esta página está lista para organizar sus tareas.</p></div>
-  </section>
+      </section>
+
 </main>
 
   <script src="js/dia-administrativo.js?v=panel-db-4" defer></script>
+  
   <script src="js/tareas-tabs.js?v=tabs-1" defer></script>
 
-<dialog class="task-edit-dialog" id="indexTaskDialog"><form id="indexTaskForm">
-  <div class="dialog-head"><div><p class="eyebrow">PANEL DE TAREAS</p><h2 id="indexTaskDialogTitle">Nueva tarea</h2></div><button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button></div>
-  <input type="hidden" id="indexTaskId"><input type="hidden" id="indexTaskPanel">
-  <label><span>Nombre o descripción *</span><textarea id="indexTaskText" required maxlength="2000" rows="4"></textarea></label>
-  <label><span>Enlace (opcional)</span><input id="indexTaskUrl" type="url" maxlength="2048" placeholder="https://"></label>
-  <div class="dialog-actions"><button type="button" data-close>Cancelar</button><button class="primary" type="submit">Guardar tarea</button></div>
-</form></dialog>
+    <!-- Formulario de edición de tareas -->
+  <dialog class="task-edit-dialog" id="indexTaskDialog">
+    <form id="indexTaskForm">
+      <div class="dialog-head">
+        <div><p class="eyebrow">PANEL DE TAREAS</p><h2 id="indexTaskDialogTitle">Nueva tarea</h2></div>
+        <button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <input type="hidden" id="indexTaskId"><input type="hidden" id="indexTaskPanel">
+      <label><span>Nombre o descripción *</span><textarea id="indexTaskText" required maxlength="2000" rows="4"></textarea></label>
+      <label><span>Enlace (opcional)</span><input id="indexTaskUrl" type="url" maxlength="2048" placeholder="https://"></label>
+      <div class="dialog-actions">
+        <button type="button" data-close>Cancelar</button>
+        <button class="primary" type="submit">Guardar tarea</button>
+      </div>
+    </form>
+  </dialog>
 
 </body>
 

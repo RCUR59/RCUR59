@@ -1,16 +1,25 @@
 <!doctype html>
 <html lang="es">
+
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f3">
   <title>Inversiones Ureña Recio | Administración</title>
+
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  
+  
   <link rel="stylesheet" href="../ingresos.css?v=iur-1">
   <link rel="stylesheet" href="../freelancer/Utest/css/tema-utest.css">
   <link rel="stylesheet" href="../../../css/action-icons.css">
   <link rel="stylesheet" href="iur.css?v=iur-1">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('administrador.proyectos.theme')==='dark'?'dark':'light'}catch{}</script>
+  
+
 </head>
+
+
 <body>
   <header class="topbar">
     <div class="topbar-start">
@@ -19,6 +28,8 @@
     </div>
     <nav class="top-actions"><a href="../economia.html">← Economía</a><a href="../../index.html">Menú principal</a></nav>
   </header>
+  
+  
   <main class="page">
     <section class="hero"><div><p class="eyebrow">GESTIÓN DE TAREAS</p><h1>Inversiones Ureña Recio</h1><p>Organiza y actualiza las tareas de IUR en un solo panel.</p></div><div class="hero-mark" aria-hidden="true">↗</div></section>
     <section class="overview" aria-label="Resumen de tareas">
@@ -30,10 +41,27 @@
     <section class="panel-grid" id="panelGrid" aria-label="Panel de Inversiones Ureña Recio"></section>
     <footer class="footer"><span>Administración personal · Inversiones Ureña Recio</span><a href="../economia.html">Volver a Economía ↑</a></footer>
   </main>
-  <dialog class="task-dialog" id="taskDialog"><form id="taskForm"><div class="dialog-heading"><div><p class="eyebrow">INVERSIONES UREÑA RECIO</p><h2 id="dialogTitle">Agregar tarea</h2></div><button type="button" id="closeDialog" class="close-button" aria-label="Cerrar">×</button></div><label for="taskText">Descripción de la tarea</label><textarea id="taskText" rows="4" maxlength="1200" required></textarea><div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancelar</button><button type="submit" class="primary-button">Guardar tarea</button></div></form></dialog>
+  
+  
+  <!-- Ventana modal para agregar o editar una tarea de Inversiones Ureña Recio. -->
+  <dialog class="task-dialog" id="taskDialog"><form id="taskForm"><div class="dialog-heading"><div>
+    <p class="eyebrow">INVERSIONES UREÑA RECIO</p><h2 id="dialogTitle">Agregar tarea</h2></div>
+    <!-- Botón que permite cerrar el diálogo sin guardar cambios. -->
+    <button type="button" id="closeDialog" class="close-button" aria-label="Cerrar">×</button></div>
+    <!-- Campo obligatorio donde el usuario describe la tarea a guardar. -->
+    <label for="taskText">Descripción de la tarea</label><textarea id="taskText" rows="4" maxlength="1200" required></textarea>
+    <!-- Acciones del formulario: cancelar la operación o guardar la tarea. -->
+    <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancelar</button>
+      <button type="submit" class="primary-button">Guardar tarea</button>
+    </div></form>
+  </dialog>
+  
+  
   <script src="../freelancer/Utest/js/tema-utest.js"></script>
   <script src="../../../js/action-icons.js"></script>
   <script src="iur.js?v=iur-1"></script>
   <script src="/ADMINISTRADOR/js/paneles-comunes.js?v=2" defer></script>
+
 </body>
+
 </html>

@@ -1,17 +1,9 @@
 /* ==========================================================
-   barra-superior.css
-   Barra superior común a todas las plataformas:
-   logo/botón de inicio + botón de modo claro/oscuro.
-
-   Es independiente: no depende de ningún otro CSS.
-   El lugar donde se coloca la barra en la página (grid)
-   se define en plataforma-frontal.css.
-
-   Colores personalizables por plataforma (opcional):
-     --topbar-color, --topbar-hover, --topbar-focus
+   /* ==========================================================
+   barra_superior.css
+   Ubicación: vistas/css/barra_superior.css
    ========================================================== */
 
-/* ---------- Barra ---------- */
 .topbar {
     display: flex;
     align-items: center;
@@ -20,7 +12,8 @@
     padding: 0 1rem;
 }
 
-.topbar-start {
+.topbar-start,
+.bar-tools {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -30,6 +23,7 @@
 .brand {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     color: var(--topbar-color, #1e293b);
     text-decoration: none;
     border-radius: 8px;
@@ -44,9 +38,8 @@
     display: block;
 }
 
-/* ---------- Botón de modo claro / oscuro ---------- */
-/* Se reinician los valores del estilo global de "button" para
-   que este botón se vea igual en cualquier plataforma. */
+/* ---------- Botones de menú y de modo claro / oscuro ---------- */
+.menu-toggle,
 .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -63,6 +56,7 @@
     transition: color .2s ease, background .2s ease;
 }
 
+.menu-toggle:hover,
 .theme-toggle:hover {
     background: rgba(100, 116, 139, .14);
     color: var(--topbar-hover, #2563eb);
@@ -72,8 +66,7 @@
     line-height: 1;
 }
 
-/* Muestra solo el icono del modo al que se va a cambiar:
-   luna en modo claro, sol en modo oscuro. */
+/* Luna en modo claro, sol en modo oscuro */
 .theme-sun {
     display: none;
 }
@@ -88,6 +81,7 @@ html[data-theme="dark"] .theme-moon {
 
 /* ---------- Foco con teclado ---------- */
 .brand:focus-visible,
+.menu-toggle:focus-visible,
 .theme-toggle:focus-visible {
     outline: 3px solid var(--topbar-focus, #93c5fd);
     outline-offset: 3px;
@@ -100,6 +94,7 @@ html[data-theme="dark"] .topbar {
     --topbar-focus: #6579e5;
 }
 
+html[data-theme="dark"] .menu-toggle:hover,
 html[data-theme="dark"] .theme-toggle:hover {
     background: rgba(226, 232, 240, .12);
 }
