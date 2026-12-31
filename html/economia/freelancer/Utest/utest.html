@@ -24,17 +24,16 @@
 </head>
 
 <body>
-    
-    <header class="topbar">
-        <div class="topbar-start">
-            <a class="brand" href="http://localhost/ADMINISTRADOR/html/administracion/tablero.html" aria-label="Inicio" title="Inicio">
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
-                <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
-                <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+    <header class="global-bar">
+        <div class="bar-start">
+            <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer o expandir menú">☰</button>
+            <a class="brand" href="#inicio" aria-label="Administración personal, inicio"><span class="brand-mark">A</span><span class="brand-name">Administración personal</span></a>
+        </div>
+        
+        <div class="bar-tools" aria-label="Herramientas globales">
+            <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+            <span aria-hidden="true" class="theme-sun">☀</span>
+            <span aria-hidden="true" class="theme-moon">☾</span>
             </button>
         </div>
     </header>

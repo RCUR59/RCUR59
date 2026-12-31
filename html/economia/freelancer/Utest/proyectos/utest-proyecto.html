@@ -10,6 +10,8 @@
       } catch {}
     </script>
     <title>Proyecto uTest</title>
+    
+    
     <link rel="stylesheet" href="../css/utest-proyectos.css">
     <link rel="stylesheet" href="../css/utest-proyecto.css?v=quicklink-order-1">
     <link rel="stylesheet" href="../css/tema-utest.css?v=theme-2">
@@ -19,6 +21,7 @@
     <script src="../js/utest-proyecto.js?v=quicklink-order-1" defer></script>
   </head>
   <body class="utpd-body">
+    
     <header class="utpd-topbar">
       <div class="utpd-topbar-start">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
@@ -27,18 +30,22 @@
         </button>
         <a href="../utest.html#misProyectosUtest" class="utpd-back">← Mis proyectos uTest</a>
       </div>
+      
       <div class="utpd-actions">
         <button class="utp-secondary" id="utpdOpenResources" type="button">Recursos</button>
         <button class="utp-secondary" id="utpdEditProject" data-icon-action="edit" aria-label="Editar ficha del proyecto" title="Editar ficha del proyecto" type="button">Editar ficha</button>
         <button class="utpd-danger" id="utpdDeleteProject" data-icon-action="trash" aria-label="Eliminar proyecto" title="Eliminar proyecto" type="button">Eliminar proyecto</button>
       </div>
     </header>
+
     <main class="utpd-page">
+      
       <div id="utpdError" class="utpd-error" hidden>
         <h1>No se encontró el proyecto</h1>
         <p>Vuelve a la página de uTest y selecciona uno de tus proyectos.</p>
         <a href="../utest.html#misProyectosUtest">Volver a mis proyectos</a>
       </div>
+      
       <div id="utpdContent" hidden>
         <section class="utpd-hero">
           <div>
@@ -48,6 +55,7 @@
           </div>
           <a class="utpd-link" id="utpdUrl" target="_blank" rel="noopener noreferrer" hidden>Abrir proyecto ↗</a>
         </section>
+        
         <section class="utpd-summary">
           <article>
             <span>Progreso total</span>
@@ -63,6 +71,7 @@
             <strong id="utpdDone">0</strong>
           </article>
         </section>
+        
         <section class="utpd-quicklinks" aria-labelledby="utpdQuickLinksTitle">
           <div class="utpd-quicklinks-head">
             <div>

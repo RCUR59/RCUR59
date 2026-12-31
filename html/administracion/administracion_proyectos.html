@@ -45,14 +45,21 @@
     <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar proyecto</button></div>
   </form></dialog>
 
-  <dialog class="app-dialog task-dialog" id="taskDialog"><form id="taskForm">
-    <div class="dialog-head"><div><p class="eyebrow">TAREA DEL PROYECTO</p><h2 id="taskDialogTitle">Nueva tarea</h2></div><button class="close-button" type="button" data-close aria-label="Cerrar">×</button></div>
-    <input type="hidden" id="taskId">
-    <label><span>Proyecto administrativo *</span><select id="taskSubject" required></select></label>
-    <label><span>Nombre o descripción *</span><textarea id="taskDescription" required rows="4" maxlength="2000"></textarea></label>
-    <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar tarea</button></div>
-  </form></dialog>
-  
+  <dialog class="app-dialog task-dialog" id="taskDialog">
+    <form id="taskForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">TAREA DEL PROYECTO</p>
+          <h2 id="taskDialogTitle">Nueva tarea</h2>
+        </div>
+        <button class="close-button" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <input type="hidden" id="taskId">
+      <label><span>Proyecto administrativo *</span><select id="taskSubject" required></select></label>
+      <label><span>Nombre o descripción *</span><textarea id="taskDescription" required rows="4" maxlength="2000"></textarea></label>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancelar</button><button class="primary-button" type="submit">Guardar tarea</button></div>
+    </form>
+  </dialog>
   
   <section class="card" data-mineria-panel aria-label="Minería de ideas">
     <div class="card-heading">

@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AIR TM</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #475569;
+            font-size: 18px;
+            margin-top: 30px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .task input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .task:has(input:checked) {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .progress {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .strategy-container {
+            max-width: 500px;
+            margin: 30px auto 0;
+            padding: 30px;
+            overflow-x: hidden;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .strategy-container h2 {
+            margin: 0 0 20px;
+            color: #475569;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .strategy-status {
+            color: #16a34a;
+        }
+
+        .strategy-grid {
+            max-width: 1030px;
+            margin: 30px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .strategy-grid .strategy-container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 800px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .strategy-flow {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .strategy-step {
+            display: flex;
+            align-items: center;
+            min-height: 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .strategy-step::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            border-radius: 4px;
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Daily Routine</h1>
+
+        <h2>Morning Routine</h2>
+
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                <a href="https://www.amazon.com/gp/css/gc/balance?ref_=ya_d_c_gc" target="_blank" rel="noopener noreferrer">ESTUDIAR TARJETAS DE AMAZON - pureba 10 usd</a>
+            </div>
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                <h3>https://gameflip.com/ - https://www.youtube.com/watch?v=8Xljp0y4XfU</h3>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                VERIFICAR NUEVOS METODOS DE PAGO
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                ASISTIR A WEBINAR UN MIERCOLES
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                ESTUDIAR ESTRATEJJIAS DE USAR TARJETA DE CREDITO 
+            </div>
+
+    </div>
+
+    <div class="strategy-grid">
+        
+        <section class="strategy-container" aria-labelledby="strategy-title" style="background: #dcfce7;">
+            <h2 id="strategy-title">Tarjeta Virtual</h2>
+            <h3 class="strategy-status">Funcionando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - PayPal - 3% </li>
+                <li class="strategy-step">2 - Cuenta virtual</li>
+                <li class="strategy-step">3 - Tarjeta virtual</li>
+                <li class="strategy-step">4 - Pagar con el iPhone</li>
+            </ol>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="strategy-title" style="background: #dcfce7;">
+            <h2 id="strategy-title">Compra en Amazon</h2>
+            <h3 class="strategy-status">Funcionando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Amazon USD (Tarjeta Digital) - 1 Tarjeta</li>
+                <li class="strategy-step">3 - Pagar una compra internacional</li>
+            </ol>
+        </section>
+        
+        <section class="strategy-container" aria-labelledby="strategy-title">
+            <h2 id="strategy-title">Vender Gif Card Amazon</h2>
+            <h3 style="color: #92400e;">Probando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Amazon USD (Tarjeta Digital) - 1 Tarjeta</li>
+                <li class="strategy-step">3 - gameflip.com</li>
+            </ol>
+        </section>
+        
+        <section class="strategy-container" aria-labelledby="strategy-title">
+            <h2 id="strategy-title">Mio Card Reader</h2>
+            <h3 style="color: #92400e;">Probando</h3>
+            <ol class="strategy-flow">
+                <li class="strategy-step">1 - Cuenta virtual</li>
+                <li class="strategy-step">2 - Tarjeta virtual</li>
+                <li class="strategy-step">3 - Mio Card Reader</li>
+                <li class="strategy-step">4 - Mio Debit Card</li>
+            </ol>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="amazon-strategy-title">
+            <h2 id="amazon-strategy-title">Amazon</h2>
+            <ol class="strategy-flow">
+                <li class="strategy-step">Tarjeta de crédito - 10,000.00</li>
+                <li class="strategy-step">AirTM USDC</li>
+                <li class="strategy-step">Amazon USD (Tarjeta Digital) - 1 Tarjeta</li>
+                <li class="strategy-step">Convertir</li>
+                <li class="strategy-step">Comprar objetos</li>
+                <li class="strategy-step"><a href="https://gameflip.com/es" target="_blank" rel="noopener noreferrer">gameflip.com/es</a></li>
+                <li class="strategy-step">Vender a AirTM</li>
+                <li class="strategy-step">Hacer llevar a TC</li>
+            </ol>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="virtual-account-title">
+            <h2 id="virtual-account-title">Cuenta virtual</h2>
+            <ol class="strategy-flow">
+                <li class="strategy-step">CUENTA VIRTUAL</li>
+                <li class="strategy-step">TARJETA VITUAL</li>
+                <li class="strategy-step">GASTAR</li>
+            </ol>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="operate-title">
+            <h2 id="operate-title">Operar</h2>
+            <h3>PayPal - iCloud</h3>
+            <ul>
+                <li>rcur59@icloud.com</li>
+                <li>829-744-1801</li>
+                <li>Contraseña: Paypal@753123</li>
+                <li>Cibao-4051</li>
+            </ul>
+        </section>
+
+        <section class="strategy-container" aria-labelledby="information-title">
+            <h2 id="information-title">Información</h2>
+            <ul>
+                <li><strong>Temporada:</strong> Alta</li>
+                <li><strong>Día:</strong> Viernes en la mañana</li>
+            </ul>
+        </section>
+
+<ul>
+    <li><strong>Paymet Methods Status:</strong> <a href="https://redashairtm.xyz/public/dashboards/2H53W3TzUR6v7rJb7JK8HahX8JR5GyTh8RPKppnM?org_slug=default" target="_blank" rel="noopener noreferrer">Abrir tablero</a></li>
+    <li><strong>Programa de Calidad</strong></li>
+    <li><strong>SUPPORT HOME:</strong> <a href="https://help.airtm.com/en/support/home" target="_blank" rel="noopener noreferrer">Abrir soporte</a></li>
+    <li><strong>Cartera USDC Eterim:</strong> GD4AX7SN2HGPRJG4TRYAQKCNMDYOBSBVSOYZBMN7HM7IDWDT5OGFL46Q</li>
+    <li><strong>AIRTM CAJERO - NO HACER</strong></li>
+    <li>Inactividad por 30 días</li>
+    <li>Cancelar muchas</li>
+    <li>¿Cómo evitar perder el acceso al tablero avanzado?</li>
+    <li><strong>CANAL DE DISCORD:</strong> <a href="https://discord.com/channels/667542517587378186/1242173990714212473" target="_blank" rel="noopener noreferrer">Abrir canal</a></li>
+    <li><strong>SCORE:</strong>
+        <ul>
+            <li>Score al 09-06-2026: 4.78</li>
+        </ul>
+    </li>
+    <li><strong>MOTO:</strong>
+        <ul>
+            <li>19-jun</li>
+            <li>341</li>
+        </ul>
+    </li>
+</ul>
+
+<ul>
+    <li>
+        <strong>PAYPAL</strong>
+    </li>
+    <li>
+        <strong>META MASK</strong>
+        <ul>
+            <li>10,000.00 DOP</li>
+            <li>160 USD</li>
+        </ul>
+    </li>
+    <li>
+        <strong>PAYBIS</strong>
+        <ul>
+            <li>10,000.00 DOP</li>
+            <li>157 USD</li>
+        </ul>
+    </li>
+    <li>
+        <strong>AIR-TM</strong>
+        <ul>
+            <li>10,000.00 DOP</li>
+            <li>163 USD</li>
+        </ul>
+    </li>
+    <li>
+        <strong>BENANCE</strong>
+        <ul>
+            <li>10,000.00 DOP</li>
+            <li>160 USD</li>
+        </ul>
+    </li>
+</ul>
+
+<ul>
+    <li><strong>Moneda de la cuenta del beneficiario:</strong> USD</li>
+    <li><strong>Dirección del banco:</strong> 1801 Main St., Kansas City, MO 64108</li>
+    <li><strong>Tipo de cuenta:</strong> CORRIENTE</li>
+    <li><strong>Dirección del beneficiario:</strong> Calle 10, Casa 18, 2 do. Piso, Reparto Peralta, Santiago De Los Caballeros, SANTIAGO 51000, DO</li>
+    <li><strong>Nombre del beneficiario:</strong> ROBERT CARLOS URENA RECIO</li>
+    <li><strong>Número de cuenta:</strong> 213907382700</li>
+    <li><strong>Nombre del banco:</strong> Lead Bank</li>
+    <li><strong>Routing:</strong> 101019644</li>
+</ul>
+
+
+    </div>
+
+</body>
+</html>
